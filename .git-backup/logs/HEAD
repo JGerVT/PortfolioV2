@@ -1,0 +1,49 @@
+0000000000000000000000000000000000000000 c38f7d986faa64c5fe2c001aa6afcecc130ccfd1 Jesse <115639935+JGerVT@users.noreply.github.com> 1702927156 -0500	commit (initial): Initialize project using Create React App
+c38f7d986faa64c5fe2c001aa6afcecc130ccfd1 d52dcf153937a7841d7da87363746be79fc3fa34 Jesse <115639935+JGerVT@users.noreply.github.com> 1703003090 -0500	commit: Finished the Home screen and header, with animations
+d52dcf153937a7841d7da87363746be79fc3fa34 3330f231916faa66fa03b733fac7790b8b7c76ac Jesse <115639935+JGerVT@users.noreply.github.com> 1703003282 -0500	commit: Minor fixes for HomeBackground
+3330f231916faa66fa03b733fac7790b8b7c76ac c678b8097e942d9cba1f0ef97309253ca68a39ef Jesse <115639935+JGerVT@users.noreply.github.com> 1703012070 -0500	commit: Finished About me page
+c678b8097e942d9cba1f0ef97309253ca68a39ef 75991fb284098cb8542aaf92e5af255ff9ca6185 Jesse <115639935+JGerVT@users.noreply.github.com> 1703012462 -0500	commit: Minor Fixes
+75991fb284098cb8542aaf92e5af255ff9ca6185 999b7574d3e7aa58d05310e4feeeb3dfe18832ea Jesse <115639935+JGerVT@users.noreply.github.com> 1703012601 -0500	commit: Adjusted Project Structure
+999b7574d3e7aa58d05310e4feeeb3dfe18832ea 9f90002f06946668e216c8a2af728a40b3deaa83 Jesse <115639935+JGerVT@users.noreply.github.com> 1703021825 -0500	commit: Added education Section
+9f90002f06946668e216c8a2af728a40b3deaa83 18e7c5cc62090304553de869266990ff753104f7 Jesse <115639935+JGerVT@users.noreply.github.com> 1703039422 -0500	commit: Finished education section
+18e7c5cc62090304553de869266990ff753104f7 d9799faf87239c463331d45f54ed23d9e0394ddf Jesse <115639935+JGerVT@users.noreply.github.com> 1703039706 -0500	commit: Minor changes
+d9799faf87239c463331d45f54ed23d9e0394ddf 66a2bdd59774c77fa06fc86c5c907ab247bf2c5b Jesse <115639935+JGerVT@users.noreply.github.com> 1703040895 -0500	commit: Made Degrees use reusable code
+66a2bdd59774c77fa06fc86c5c907ab247bf2c5b f53fc78387a9d49e9ac7b6e4228fd7b92deb3a96 Jesse <115639935+JGerVT@users.noreply.github.com> 1703041434 -0500	commit: Refactored code to be reusable
+f53fc78387a9d49e9ac7b6e4228fd7b92deb3a96 9edbb943c333f5fef9b548013f84e051ec3c1dda Jesse <115639935+JGerVT@users.noreply.github.com> 1703041510 -0500	commit: Fixed Key errors
+9edbb943c333f5fef9b548013f84e051ec3c1dda 4c5e61ea1af3faa740b837cd2cf76d4f8a005df7 Jesse <115639935+JGerVT@users.noreply.github.com> 1703130072 -0500	commit: Finished Skills section
+4c5e61ea1af3faa740b837cd2cf76d4f8a005df7 30d4244ad8bc0fbb74ebc30539140c95b89f059e Jesse <115639935+JGerVT@users.noreply.github.com> 1703130412 -0500	commit: Made header links use reusable code
+30d4244ad8bc0fbb74ebc30539140c95b89f059e f6809cd028a533425e670e64465c5563a0e77b1b Jesse <115639935+JGerVT@users.noreply.github.com> 1703131136 -0500	commit: Fixed React key missing
+f6809cd028a533425e670e64465c5563a0e77b1b b3c0452e8b699b90059311f02c71f384b36421c7 Jesse <115639935+JGerVT@users.noreply.github.com> 1703171914 -0500	commit: Added working highlighted navigation lings
+b3c0452e8b699b90059311f02c71f384b36421c7 580c5e1e42386d3a6deb3a6c1f8b597b8e1cc71c Jesse <115639935+JGerVT@users.noreply.github.com> 1703182147 -0500	commit: Finished fixing the nav bar highlight selected
+580c5e1e42386d3a6deb3a6c1f8b597b8e1cc71c 92fdbeb7666ab6fb8b8b4b3ff1474584a47b3cf3 Jesse <115639935+JGerVT@users.noreply.github.com> 1703262947 -0500	commit: Finished contact section and footer
+92fdbeb7666ab6fb8b8b4b3ff1474584a47b3cf3 2c8c00d486f7b0c29172a74f349d138a064b9c2e Jesse <115639935+JGerVT@users.noreply.github.com> 1703263352 -0500	commit: Minor fixes to styling of footer
+2c8c00d486f7b0c29172a74f349d138a064b9c2e 1221a60db0d64091ee03401dca436709d48335c5 Jesse <115639935+JGerVT@users.noreply.github.com> 1703276438 -0500	commit: Minor changes
+1221a60db0d64091ee03401dca436709d48335c5 d8f8c896c647a19de90e708f2e67c972bb75c9a4 Jesse <115639935+JGerVT@users.noreply.github.com> 1703347504 -0500	commit: Added functional scrolling in Projects section
+d8f8c896c647a19de90e708f2e67c972bb75c9a4 b6f517a73fa88be25b8989612fb99882a8ba710a Jesse <115639935+JGerVT@users.noreply.github.com> 1703361484 -0500	commit: Cleaning up minor issues
+b6f517a73fa88be25b8989612fb99882a8ba710a 709ece2602cef92d3e615235394644cc6d6d2533 Jesse <115639935+JGerVT@users.noreply.github.com> 1703614210 -0500	commit: Fixed home title styling
+709ece2602cef92d3e615235394644cc6d6d2533 3b3a10f53270fb5468dcd64bd98e43f80cc2367b Jesse <115639935+JGerVT@users.noreply.github.com> 1703614234 -0500	commit: Minor style changes and fixed links
+3b3a10f53270fb5468dcd64bd98e43f80cc2367b 3cdb3645a722606ef68dbd9690ea30a568d63dbf Jesse <115639935+JGerVT@users.noreply.github.com> 1703965154 -0500	commit: Added responsive design, not finished with mobile
+3cdb3645a722606ef68dbd9690ea30a568d63dbf 57079dd178e6a7764ca35c3dc4db76878368500b Jesse <115639935+JGerVT@users.noreply.github.com> 1704040904 -0500	commit: Major changes to Home, implemented mobile responsive design
+57079dd178e6a7764ca35c3dc4db76878368500b 561685df8e94d447308167d722a87e7714e78ddd Jesse <115639935+JGerVT@users.noreply.github.com> 1704047754 -0500	commit: Finished responsive design for all devices
+561685df8e94d447308167d722a87e7714e78ddd c100b104a29357855db95c66d23ba86a8784029f Jesse <115639935+JGerVT@users.noreply.github.com> 1704317363 -0500	commit: Added contact information and finished the contact form, with validation
+c100b104a29357855db95c66d23ba86a8784029f c19c84486230a949f3f00a635ed5002e3394e148 JG <padoing@gmail.com> 1717156823 -0400	commit: Added content
+c19c84486230a949f3f00a635ed5002e3394e148 3c614d86a2135d17fbe63d96ebfa7a11bd125e44 JG <padoing@gmail.com> 1717157278 -0400	commit: Added github pages
+3c614d86a2135d17fbe63d96ebfa7a11bd125e44 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717158310 -0400	pull --tags origin master: Merge made by the 'ort' strategy.
+5c707a108ff2e621210de78ef4ff9c51c5700c56 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717163545 -0400	checkout: moving from master to redesign
+5c707a108ff2e621210de78ef4ff9c51c5700c56 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717163552 -0400	checkout: moving from redesign to master
+5c707a108ff2e621210de78ef4ff9c51c5700c56 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717163685 -0400	checkout: moving from master to redesign
+5c707a108ff2e621210de78ef4ff9c51c5700c56 eaba8453f977d0256e04a02d02d450859607881d JGerVT <115639935+JGerVT@users.noreply.github.com> 1717163700 -0400	commit: Changes to design
+eaba8453f977d0256e04a02d02d450859607881d 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717163710 -0400	checkout: moving from redesign to master
+5c707a108ff2e621210de78ef4ff9c51c5700c56 eaba8453f977d0256e04a02d02d450859607881d JGerVT <115639935+JGerVT@users.noreply.github.com> 1717163766 -0400	checkout: moving from master to redesign
+eaba8453f977d0256e04a02d02d450859607881d 5e693705c48338e987c5ad0360ecad8958c1c759 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717254347 -0400	commit: Added viewable projects
+5e693705c48338e987c5ad0360ecad8958c1c759 6ed5c5b88f15b25ca2df97505411f2cb9fa5d54f JGerVT <115639935+JGerVT@users.noreply.github.com> 1717342215 -0400	commit: Portfolio redesign finished
+6ed5c5b88f15b25ca2df97505411f2cb9fa5d54f 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717342224 -0400	checkout: moving from redesign to master
+5c707a108ff2e621210de78ef4ff9c51c5700c56 6ed5c5b88f15b25ca2df97505411f2cb9fa5d54f JGerVT <115639935+JGerVT@users.noreply.github.com> 1717342263 -0400	checkout: moving from master to redesign
+6ed5c5b88f15b25ca2df97505411f2cb9fa5d54f 5c707a108ff2e621210de78ef4ff9c51c5700c56 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717342370 -0400	checkout: moving from redesign to master
+5c707a108ff2e621210de78ef4ff9c51c5700c56 d72b3b9285931b6475fd18240d334e15c79a3de9 JGerVT <115639935+JGerVT@users.noreply.github.com> 1717342374 -0400	pull --tags origin master: Fast-forward
+d72b3b9285931b6475fd18240d334e15c79a3de9 b6dc976c19d8cca90473c47120dbb59718903b04 JGerVT <115639935+JGerVT@users.noreply.github.com> 1748024280 -0400	commit: Added descriptions to skills, minor changes
+b6dc976c19d8cca90473c47120dbb59718903b04 0221641e06e96f2bea897f0d2a644ad780822127 JGerVT <115639935+JGerVT@users.noreply.github.com> 1748455712 -0400	commit: Changed how past works section looks
+0221641e06e96f2bea897f0d2a644ad780822127 d02622682713dea701f8507b979e7f8beb2a7d1b JGerVT <115639935+JGerVT@users.noreply.github.com> 1748483458 -0400	commit: Fixed firefox compatibility and changed look of Projects Page
+d02622682713dea701f8507b979e7f8beb2a7d1b ba987c1dd4640de10b909b6462e69c254b3d9d8d JGerVT <115639935+JGerVT@users.noreply.github.com> 1761748856 -0400	commit: Updated skills, technologies, and coursework data to be up to date and professional
+ba987c1dd4640de10b909b6462e69c254b3d9d8d a860b7732df5e82a7381e1996cb8c59e69baa31a JGerVT <115639935+JGerVT@users.noreply.github.com> 1761749639 -0400	commit: Updated about me and home text
+a860b7732df5e82a7381e1996cb8c59e69baa31a 82cd4a124eefd4d5db75466e8dfa25508842f3a9 JGerVT <115639935+JGerVT@users.noreply.github.com> 1769528445 -0500	commit: Updates to portfolio
