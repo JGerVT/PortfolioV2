@@ -44,7 +44,7 @@ export function SkillsGrid(props: { filteredSkills: SkillWithCategory[] }) {
                     <SkillCard
                         key={`${skill.name}-${index}-${animationKey}`}
                         skill={skill}
-                        transitionDelay={75 * index}
+                        transitionDelay={50 * index}
                         isVisible={isVisible}
                     />
                 ))}

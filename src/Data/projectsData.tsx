@@ -200,7 +200,7 @@ export const projectsData: ProjectData[] = [
     },
     {
         projectName: "Portfolio Website",
-        projectImages: ["PortfolioWebsite/portfolioScreenshot.png"],
+        projectImages: ["PortfolioWebsite/portfolioScreenshotV2.png"],
         projectDescription:
             "A responsive single-page portfolio website showcasing my projects and skills with modern React/TypeScript architecture and clean, professional design.",
         projectType: "Website",
@@ -223,12 +223,12 @@ export const projectsData: ProjectData[] = [
             {
                 linkIcon: <FaPlay />,
                 linkName: "Demo",
-                linkURL: "https://jgervt.github.io/Portfolio/",
+                linkURL: "https://portfolio-v2-navy-tau.vercel.app/",
             },
             {
                 linkIcon: <FaGithub />,
                 linkName: "GitHub",
-                linkURL: "https://github.com/JGerVT/Portfolio",
+                linkURL: "https://github.com/JGerVT/PortfolioV2",
             },
         ],
         projectDate: "2024-",
