@@ -1,6 +1,5 @@
 {
-  "homepage": "https://JGerVT.github.io/Portfolio",
-  "name": "my-app",
+  "name": "porfolio-v2",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
