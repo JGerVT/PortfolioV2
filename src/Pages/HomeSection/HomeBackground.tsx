@@ -168,12 +168,12 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
         }
 
         // Set canvas size
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas);
+        // const resizeCanvas = () => {
+        //     canvas.width = window.innerWidth;
+        //     canvas.height = window.innerHeight;
+        // };
+        // resizeCanvas();
+        // window.addEventListener("resize", resizeCanvas);
 
         // Generate blobs with better distribution
         const generateBlobs = () => {
@@ -335,7 +335,7 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
         animationFrameId = requestAnimationFrame(animate);
 
         return () => {
-            window.removeEventListener("resize", resizeCanvas);
+            // window.removeEventListener("resize", resizeCanvas);
             if (config.cursorBlob.enabled) {
                 window.removeEventListener('mousemove', handleMouseMove);
                 canvas.removeEventListener('mouseleave', handleMouseLeave);

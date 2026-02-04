@@ -3,46 +3,31 @@ import { hexToRgba } from "../../Utility/hexToRgba";
 import { getLevel } from "./hooks/getFilteredSkills";
 import { SkillWithCategory } from "./SkillsContainer";
 
-export function SkillsGrid(props: { filteredSkills: SkillWithCategory[]; }) {
-    return (
-        <div className="flex w-full justify-center">
-            <div className="flex max-w-7xl flex-wrap justify-center gap-4">
-                {props.filteredSkills.map((skill, index) => (
-                    <SkillCard
-                        key={`${skill.name}-${index}`}
-                        skill={skill}
-                        transitionDelay={75 * index} />
-                ))}
-            </div>
-        </div>
-    );
-}
-function SkillCard({
-    skill, transitionDelay,
-}: {
-    skill: SkillWithCategory;
-    transitionDelay?: number;
-}) {
-    const [showTooltip, setShowTooltip] = useState(false);
-    const tooltipRef = useRef<HTMLDivElement>(null);
-
+export function SkillsGrid(props: { filteredSkills: SkillWithCategory[] }) {
     const [isVisible, setIsVisible] = useState(false);
+    const [animationKey, setAnimationKey] = useState(0);
     const cardRef = useRef<HTMLDivElement>(null);
 
-    const skillLevel = getLevel(skill.amt);
+    // Reset animation when filtered skills change
+    useEffect(() => {
+        setIsVisible(false);
+        setAnimationKey(prev => prev + 1);
+    }, [props.filteredSkills]);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.disconnect();
+                    // Small delay to ensure DOM has updated
+                    requestAnimationFrame(() => {
+                        setIsVisible(true);
+                    });
                 }
             },
             {
                 threshold: 0.1,
                 rootMargin: "50px",
-            }
+            },
         );
 
         if (cardRef.current) {
@@ -50,16 +35,49 @@ function SkillCard({
         }
 
         return () => observer.disconnect();
-    }, []);
+    }, [animationKey]); // Re-create observer when animation key changes
+
+    return (
+        <div className="flex w-full justify-center" ref={cardRef}>
+            <div className="flex max-w-7xl flex-wrap justify-center gap-4">
+                {props.filteredSkills.map((skill, index) => (
+                    <SkillCard
+                        key={`${skill.name}-${index}-${animationKey}`}
+                        skill={skill}
+                        transitionDelay={75 * index}
+                        isVisible={isVisible}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function SkillCard({
+    skill,
+    transitionDelay,
+    isVisible,
+}: {
+    skill: SkillWithCategory;
+    transitionDelay?: number;
+    isVisible: boolean;
+}) {
+    const [showTooltip, setShowTooltip] = useState(false);
+    const tooltipRef = useRef<HTMLDivElement>(null);
+    const cardRef = useRef<HTMLDivElement>(null);
+
+    const skillLevel = getLevel(skill.amt);
 
     // Close tooltip when clicking outside
     useEffect(() => {
         if (!showTooltip) return;
 
         const handleClickOutside = (event: MouseEvent | TouchEvent) => {
-            if (tooltipRef.current &&
+            if (
+                tooltipRef.current &&
                 cardRef.current &&
-                !cardRef.current.contains(event.target as Node)) {
+                !cardRef.current.contains(event.target as Node)
+            ) {
                 setShowTooltip(false);
             }
         };
@@ -80,9 +98,11 @@ function SkillCard({
     return (
         <div
             ref={cardRef}
-            className={`relative h-[170px] w-[160px] cursor-pointer rounded-lg border border-primary/50 bg-secondaryBG/70 transition-all duration-200 ease-out hover:border-primary ${isVisible
+            className={`relative h-[170px] w-[160px] cursor-pointer rounded-lg border border-primary/50 bg-secondaryBG/70 transition-all duration-200 ease-out hover:border-primary ${
+                isVisible
                     ? "translate-y-0 opacity-100"
-                    : "translate-y-8 opacity-0"} ${showTooltip ? "border-primary" : ""}`}
+                    : "translate-y-8 opacity-0"
+            } ${showTooltip ? "border-primary" : ""}`}
             style={{
                 transitionDelay: (transitionDelay || 0) + "ms",
             }}
@@ -96,7 +116,8 @@ function SkillCard({
                         src={skill.icon}
                         alt={skill.name}
                         className="h-12 w-12 object-contain"
-                        loading="lazy" />
+                        loading="lazy"
+                    />
                 </div>
 
                 <p className="text-white text-center font-bold leading-tight">

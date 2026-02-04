@@ -71,7 +71,7 @@ function AccordionWrapper(props: { courseData: CourseData; index: number }) {
             ref={cardRef}
         >
             <div
-                className={`group overflow-hidden rounded-xl border border-[#6B8BFF]/30 bg-secondaryBG/90 transition-all duration-300 hover:border-[#6B8BFF]/50`}
+                className={`group overflow-hidden rounded-xl border border-primary/30 bg-secondaryBG/90 transition-all duration-300 hover:border-primary/50`}
             >
                 <HeaderButton
                     isCollapsed={isCollapsed}
@@ -83,7 +83,7 @@ function AccordionWrapper(props: { courseData: CourseData; index: number }) {
                     style={{ gridTemplateRows: !isCollapsed ? "1fr" : "0fr" }}
                 >
                     <div className="accordionInnerContent overflow-hidden bg-primaryBG/80">
-                        <div className="border-t border-[#6B8BFF]/20">
+                        <div className="border-t border-primary/20">
                             <CreateCourseWork courseData={props.courseData} />
                         </div>
                     </div>
@@ -103,10 +103,10 @@ function HeaderButton(props: {
             onClick={() => {
                 props.setIsCollapsed(!props.isCollapsed);
             }}
-            className="flex h-[56px] w-full cursor-pointer select-none items-center gap-4 px-5 transition-all duration-300 hover:bg-[#6B8BFF]/5"
+            className="flex h-[56px] w-full cursor-pointer select-none items-center gap-4 px-5 transition-all duration-300 hover:bg-primary/5"
         >
             <FaChevronDown
-                className="shrink-0 text-[#6B8BFF] transition-transform duration-300"
+                className="shrink-0 text-primary transition-transform duration-300"
                 size={16}
                 style={{
                     transform: props.isCollapsed
@@ -117,7 +117,7 @@ function HeaderButton(props: {
             <p className="text-white flex-1 text-left text-base font-semibold">
                 {props.courseData.name}
             </p>
-            <div className="bg-[#6B8BFF]/15 rounded-full px-3 py-1 text-xs font-medium text-[#6B8BFF]">
+            <div className="bg-primary/15 rounded-full px-3 py-1 text-xs font-medium text-primary">
                 {props.courseData.data.reduce(
                     (acc, curr) => acc + curr.CourseData.length,
                     0,
@@ -137,7 +137,7 @@ function CreateCourseWork(props: { courseData: CourseData }) {
                         className="mb-4 last:mb-0"
                         key={"CreateCourseWork_" + i}
                     >
-                        <p className="mb-2 text-sm font-semibold text-[#6B8BFF]">
+                        <p className="mb-2 text-sm font-semibold text-primary">
                             {data.CourseLocation}
                         </p>
                         <div className="space-y-1.5">
@@ -149,7 +149,7 @@ function CreateCourseWork(props: { courseData: CourseData }) {
                                     >
                                         {courseData_.link !== undefined ? (
                                             <a
-                                                className="hover:text-white cursor-pointer pl-4 text-secondaryText underline decoration-[#6B8BFF]/30 underline-offset-2 transition-all duration-200 hover:decoration-[#6B8BFF]"
+                                                className="hover:text-white cursor-pointer pl-4 text-secondaryText underline decoration-primary/30 underline-offset-2 transition-all duration-200 hover:decoration-primary"
                                                 href={courseData_.link!}
                                                 target="_blank"
                                                 rel="noopener noreferrer"

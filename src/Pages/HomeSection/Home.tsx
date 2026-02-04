@@ -166,7 +166,7 @@ function Buttons(props: { isVisible: boolean; transitionDelay: string }) {
             style={{ transitionDelay: props.transitionDelay }}
         >
             <button
-                className="w-full rounded-full bg-primary px-6 py-3 text-sm transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg hover:shadow-primary/25 sm:w-auto md:text-base"
+                className="w-full rounded-full bg-primary px-6 py-3 text-sm transition-all duration-300 ease-out hover:scale-105 sm:w-auto md:text-base"
                 onClick={() => {
                     SmoothScrollToElement("Contact");
                 }}

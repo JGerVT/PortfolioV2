@@ -35,7 +35,7 @@ function Logo() {
                 <img src={LogoSVG} alt="Logo" className="w-9" />
                 <div>
                     <p className="text-lg font-semibold text-white">Jesse</p>
-                    <p className="-mt-2 text-lg font-semibold text-[#6B8BFF]">
+                    <p className="-mt-2 text-lg font-semibold text-primary">
                         Germain
                     </p>
                 </div>
@@ -51,7 +51,7 @@ function Logo() {
 function Resources() {
     return (
         <div className="flex flex-col gap-3">
-            <p className="mb-1 text-sm font-semibold text-[#6B8BFF]">
+            <p className="mb-1 text-sm font-semibold text-primary">
                 Attributions
             </p>
             <a
@@ -77,10 +77,10 @@ function Resources() {
 function Links() {
     return (
         <div className="flex flex-col gap-3">
-            <p className="mb-1 text-sm font-semibold text-[#6B8BFF]">Connect</p>
+            <p className="mb-1 text-sm font-semibold text-primary">Connect</p>
             <div className="flex gap-3">
                 <a
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#6B8BFF]/30 bg-[#6B8BFF]/10 text-white transition-all duration-300 hover:scale-110 hover:border-[#6B8BFF]/50 hover:bg-[#6B8BFF]/20"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-white transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
                     href="https://www.linkedin.com/in/jesse-germain-a6351126b/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -89,7 +89,7 @@ function Links() {
                     <FaLinkedin size={20} />
                 </a>
                 <a
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#6B8BFF]/30 bg-[#6B8BFF]/10 text-white transition-all duration-300 hover:scale-110 hover:border-[#6B8BFF]/50 hover:bg-[#6B8BFF]/20"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-white transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
                     href="https://github.com/JGerVT"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -98,7 +98,7 @@ function Links() {
                     <FaGithub size={20} />
                 </a>
                 <a
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#6B8BFF]/30 bg-[#6B8BFF]/10 text-white transition-all duration-300 hover:scale-110 hover:border-[#6B8BFF]/50 hover:bg-[#6B8BFF]/20"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-white transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
                     href="mailto:JGermainContact@gmail.com"
                     aria-label="Email"
                 >

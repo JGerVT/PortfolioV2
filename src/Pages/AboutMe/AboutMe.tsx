@@ -36,7 +36,7 @@ export default function AboutMe() {
             secondaryTopic="What I Do"
             description={data.aboutMeDescription}
         >
-            <div className="flex flex-wrap justify-center gap-6 pt-16 lg:justify-between">
+            <div className="flex flex-wrap justify-center gap-6 pt-16">
                 {data.InfoCards.map((card, index) => (
                     <InfoCards
                         key={index}

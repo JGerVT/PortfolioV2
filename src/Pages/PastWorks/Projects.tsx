@@ -57,7 +57,7 @@ export default function Projects() {
                 <div className="mt-6 flex justify-center">
                     <button
                         onClick={handleLoadMore}
-                        className="relative overflow-hidden rounded-lg border border-[#6B8BFF]/40 bg-[#6B8BFF]/10 px-8 py-3 font-semibold shadow-lg transition-all duration-300 hover:border-[#6B8BFF]/70"
+                        className="relative overflow-hidden rounded-lg border border-primary/40 bg-primary/10 px-8 py-3 font-semibold shadow-lg transition-all duration-300 hover:border-primary/70"
                     >
                         <div className="relative z-10 flex items-center gap-2">
                             Load More Projects
@@ -106,7 +106,7 @@ function Project(props: {
     return (
         <div
             ref={cardRef}
-            className={`group w-full max-w-[400px] cursor-pointer overflow-hidden rounded-xl border border-[#6B8BFF]/30 bg-secondaryBG/80 shadow-lg backdrop-blur-sm transition-all duration-500 hover:border-[#6B8BFF]/60  ${
+            className={`group w-full max-w-[400px] cursor-pointer overflow-hidden rounded-xl border border-primary/30 bg-secondaryBG/80 shadow-lg backdrop-blur-sm transition-all duration-500 hover:border-primary/60  ${
                 isVisible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"
@@ -130,14 +130,14 @@ function Project(props: {
                     alt={props.name}
                 />
                 {/* Type Badge */}
-                <div className="bg-black/60 group-hover:bg-black/80 absolute right-4 top-4 z-20 rounded-full border border-[#6B8BFF]/40 px-3 py-1 text-xs font-medium text-[#6B8BFF] backdrop-blur-md transition-all duration-300 group-hover:border-[#6B8BFF]/70">
+                <div className="bg-black/60 group-hover:bg-black/80 absolute right-4 top-4 z-20 rounded-full border border-primary/40 px-3 py-1 text-xs font-medium text-primary backdrop-blur-md transition-all duration-300 group-hover:border-primary/70">
                     {props.type}
                 </div>
             </div>
 
             {/* Project Info */}
             <div className="flex flex-col gap-3 p-3 px-5 pb-2">
-                <h3 className="text-xl font-bold tracking-tight transition-colors duration-300 group-hover:text-[#6B8BFF]">
+                <h3 className="text-xl font-bold tracking-tight transition-colors duration-300 group-hover:text-primary">
                     {props.name}
                 </h3>
 
@@ -154,7 +154,7 @@ function Project(props: {
 
                 {/* Links */}
                 {props.links && props.links.length > 0 && (
-                    <div className="flex items-center gap-1 border-t border-[#6B8BFF]/20 pb-1 pt-2">
+                    <div className="flex items-center gap-1 border-t border-primary/20 pb-1 pt-2">
                         {props.links.map((link, i) => (
                             <Link
                                 key={"Link_" + i}
@@ -181,7 +181,7 @@ function Tag(props: { name: string; index: number }) {
 function Link(props: { name: string; link: string; icon: React.ReactNode }) {
     return (
         <a
-            className="group/link relative rounded-lg p-1.5 text-xl text-secondaryText/60 transition-all duration-300 hover:bg-[#6B8BFF]/10 hover:text-[#6B8BFF]"
+            className="group/link relative rounded-lg p-1.5 text-xl text-secondaryText/60 transition-all duration-300 hover:bg-primary/10 hover:text-primary"
             href={props.link}
             onClick={(e) => e.stopPropagation()}
             aria-label={props.name}

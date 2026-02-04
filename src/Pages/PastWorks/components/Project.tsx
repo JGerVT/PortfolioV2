@@ -72,7 +72,7 @@ export function Project(props: {
             <div className="infoContainer absolute bottom-0 left-0 right-0 top-0 overflow-hidden rounded-lg">
                 <div className="projInfo absolute bottom-0 left-0 right-0 flex flex-col justify-between px-4 pb-[5px] pt-3">
                     <div className="absolute bottom-0">
-                        <p className="text-[14px] text-[#6B8BFF]">
+                        <p className="text-[14px] text-primary">
                             {props.projectType}
                         </p>
                         <p className="pb-2 text-[18px] font-bold">

@@ -81,7 +81,7 @@ function Degree(props: {
                 transitionDelay: isVisible ? `${props.index * 100}ms` : "0ms",
             }}
         >
-            <div className="group overflow-hidden rounded-xl border border-[#6B8BFF]/30 bg-secondaryBG/90 p-6 transition-all duration-300">
+            <div className="group overflow-hidden rounded-xl border border-primary/30 bg-secondaryBG/90 p-6 transition-all duration-300">
                 <DegreeHeader {...props} />
                 <DegreeDetails {...props} />
             </div>
@@ -97,7 +97,7 @@ function DegreeHeader(props: {
 }) {
     return (
         <div className="mb-4 flex items-start gap-4">
-            <div className="bg-[#6B8BFF]/15 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-primary">
+            <div className="bg-primary/15 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-primary">
                 {!props.collegeSeal ? (
                     <FaGraduationCap size={24} />
                 ) : (
@@ -143,7 +143,7 @@ function DegreeDetails(props: { Degree: string; Major: string; GPA: string }) {
                 <span className="text-white min-w-[70px] text-sm font-semibold">
                     GPA
                 </span>
-                <span className="text-sm font-medium text-[#6B8BFF]">
+                <span className="text-sm font-medium text-primary">
                     {props.GPA}
                 </span>
             </div>

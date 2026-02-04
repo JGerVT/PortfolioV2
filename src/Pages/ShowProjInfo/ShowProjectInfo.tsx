@@ -82,10 +82,10 @@ export function ShowProjectInfo() {
                             <ImageViewer projectData={projData} />
 
                             {/* Header Section with Tags and Date */}
-                            <div className="mt-8 flex flex-wrap items-start justify-between gap-4 border-b border-[#6B8BFF]/20 pb-6">
+                            <div className="mt-8 flex flex-wrap items-start justify-between gap-4 border-b border-primary/20 pb-6">
                                 <CreateTechnologies projectData={projData} />
                                 {projData?.projectDate && (
-                                    <div className="flex items-center gap-2 rounded-lg bg-[#6B8BFF]/10 px-4 py-2 text-sm font-medium text-[#6B8BFF]/80">
+                                    <div className="flex items-center gap-2 rounded-lg bg-primary/10 px-4 py-2 text-sm font-medium text-primary/80">
                                         <FaRegCalendar />
                                         {projData?.projectDate}
                                     </div>
@@ -125,7 +125,7 @@ function CloseBTN(props: { containerRef?: React.RefObject<HTMLDivElement> }) {
 
     return (
         <button
-            className="group fixed flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#6B8BFF]/30 bg-[#1f265c]/70 transition-all duration-300 hover:border-[#6B8BFF]/60"
+            className="group fixed flex h-[44px] w-[44px] items-center justify-center rounded-full border border-primary/30 bg-[#1f265c]/70 transition-all duration-300 hover:border-primary/60"
             style={{
                 left: `${closeBTNPos.x}px`,
                 top: `${closeBTNPos.y}px`,
@@ -142,7 +142,7 @@ function CloseBTN(props: { containerRef?: React.RefObject<HTMLDivElement> }) {
 function CreateProjectTitle(props: { projectData?: ProjectData }) {
     return (
         <div className="mt-8 flex flex-col">
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#6B8BFF]">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">
                 {props.projectData && props.projectData.projectType}
             </p>
             <h1 className="text-white mb-4 text-4xl font-bold tracking-tight md:text-5xl">
@@ -161,7 +161,7 @@ function CreateTechnologies(props: { projectData?: ProjectData }) {
             {props.projectData &&
                 props.projectData.technologies.map((val, index) => (
                     <div
-                        className="text-white rounded-lg border border-[#6B8BFF]/30 bg-[#3b61f8]/20 px-4 py-2 text-sm font-medium"
+                        className="text-white rounded-lg border border-primary/30 bg-[#3b61f8]/20 px-4 py-2 text-sm font-medium"
                         key={val}
                         style={{
                             animationDelay: `${index * 50}ms`,
@@ -180,8 +180,8 @@ function CreateLinks(props: { projectData?: ProjectData }) {
             {props.projectData &&
                 props.projectData.projectLinks &&
                 props.projectData.projectLinks.length > 0 && (
-                    <div className="mt-2 border-t border-[#6B8BFF]/20 pt-8">
-                        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-[#6B8BFF]">
+                    <div className="mt-2 border-t border-primary/20 pt-8">
+                        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary">
                             Project Links
                         </h3>
                         <div className="flex flex-wrap gap-3">
@@ -256,7 +256,7 @@ function CreatePageContent(props: { projectData?: ProjectData }) {
 
 function ImageViewer(props: { projectData?: ProjectData }) {
     return (
-        <div className="bg-black/40 shadow-black/50 mx-auto max-w-[700px] overflow-hidden rounded-xl border border-[#6B8BFF]/30 shadow-2xl">
+        <div className="bg-black/40 shadow-black/50 mx-auto max-w-[700px] overflow-hidden rounded-xl border border-primary/30 shadow-2xl">
             <ScrollboxContainer
                 mainTitle=""
                 subTitle=""

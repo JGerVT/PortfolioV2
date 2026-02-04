@@ -64,7 +64,7 @@ function LinksSectionDropDown() {
                 }}
             >
                 <div className="overflow-hidden">
-                    <div className="border-l border-[#6B8BFF]/20 bg-[#0e111d] shadow-xl">
+                    <div className="border-l border-primary/20 bg-[#0e111d] shadow-xl">
                         <ul className="flex flex-col py-2">
                             {navItems.map((nav) =>
                                 nav === "Contact" ? (
@@ -102,7 +102,7 @@ const navItems = [
 function LinksSection() {
     const { selectedNav } = useGetSelectedNav(navItems);
     return (
-        <ul className="hidden h-full text-gray-300 lg:flex">
+        <ul className="text-gray-300 hidden h-full lg:flex">
             {navItems.map((nav) =>
                 nav === "Contact" ? (
                     <ContactLink key={nav} nav={nav} />
@@ -121,7 +121,7 @@ function Links(props: { title: string; selectedNav: string }) {
     return (
         <li
             id={`Link-${props.title}`}
-            className={`flex h-[45px] flex-shrink-0 cursor-pointer items-center self-center border-transparent px-5 lg:border-b-2 ${
+            className={`group border-transparent flex h-[45px] flex-shrink-0 cursor-pointer items-center self-center px-5 lg:border-b-2 ${
                 props.selectedNav === props.title
                     ? "border-primary"
                     : "border-[#00000000]"
@@ -131,7 +131,7 @@ function Links(props: { title: string; selectedNav: string }) {
             }}
             onClick={onClick}
         >
-            <p className="text-sm">{props.title}</p>
+            <p className="text-sm group-hover:text-primary transition-all duration-200">{props.title}</p>
         </li>
     );
 }
@@ -147,7 +147,7 @@ function MobileLinks(props: {
     }
     return (
         <li
-            className={`flex cursor-pointer items-center border-l-2 px-6 py-3 text-sm transition-colors duration-200 hover:bg-[#6B8BFF]/10 ${
+            className={`flex cursor-pointer items-center border-l-2 px-6 py-3 text-sm transition-colors duration-200 hover:bg-primary/10 ${
                 props.selectedNav === props.title
                     ? "border-primary"
                     : "border-[#00000000]"
@@ -162,7 +162,7 @@ function MobileLinks(props: {
 function LeftLogo() {
     return (
         <div
-            className="flex cursor-pointer items-center space-x-1 text-white"
+            className="text-white flex cursor-pointer items-center space-x-1"
             onClick={() => {
                 SmoothScrollToElement("Home");
             }}
@@ -176,12 +176,12 @@ function ContactLink(props: { nav: string }) {
     return (
         <li
             key={props.nav}
-            className="flex h-full flex-1 cursor-pointer items-center px-5 text-white"
+            className="text-white flex h-full flex-1 cursor-pointer items-center px-5"
             onClick={() => SmoothScrollToElement("Contact")}
         >
-            <div className="flex h-[36px] cursor-pointer items-center rounded-full bg-primary px-7">
+            <button className="flex h-[36px] cursor-pointer items-center rounded-full bg-primary px-7 transition-all duration-300 ease-out hover:scale-105">
                 <p>Contact</p>
-            </div>
+            </button>
         </li>
     );
 }
@@ -194,7 +194,7 @@ function MobileContactLink(props: { nav: string; onClick: () => void }) {
     return (
         <li className="px-6 py-3">
             <div
-                className="flex h-[40px] cursor-pointer items-center justify-center rounded-lg bg-primary text-white transition-all duration-200 hover:bg-primary/90"
+                className="text-white flex h-[40px] cursor-pointer items-center justify-center rounded-lg bg-primary transition-all duration-200 hover:bg-primary/90"
                 onClick={handleClick}
             >
                 <p className="font-medium">Contact</p>

@@ -103,7 +103,7 @@ export function ContactForm() {
                         id="name"
                         type="text"
                         onChange={onChange}
-                        className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                        className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-primary/50 focus:outline-none"
                         placeholder="Your name"
                     />
                 </div>
@@ -119,7 +119,7 @@ export function ContactForm() {
                         id="email"
                         onChange={onChange}
                         type="email"
-                        className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                        className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-primary/50 focus:outline-none"
                         placeholder="your@email.com"
                     />
                 </div>
@@ -137,7 +137,7 @@ export function ContactForm() {
                     id="subject"
                     onChange={onChange}
                     type="text"
-                    className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                    className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-primary/50 focus:outline-none"
                     placeholder="What's this about?"
                 />
             </div>
@@ -154,13 +154,13 @@ export function ContactForm() {
                     id="message"
                     onChange={onChange}
                     rows={5}
-                    className="bg-black/40 text-white w-full rounded-lg border border-primary/25 px-4 py-3 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                    className="bg-black/40 text-white w-full rounded-lg border border-primary/25 px-4 py-3 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-primary/50 focus:outline-none"
                     placeholder="Your message..."
                 />
             </div>
 
             <button
-                className="text-white flex h-11 items-center gap-2 rounded-lg bg-[#6B8BFF]/20 px-6 font-medium transition-all duration-200 hover:bg-[#6B8BFF]/30 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                className="text-white flex h-11 items-center gap-2 rounded-lg bg-primary/20 px-6 font-medium transition-all duration-200 hover:bg-primary/30 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                 type="submit"
                 disabled={isSubmitting}
             >
