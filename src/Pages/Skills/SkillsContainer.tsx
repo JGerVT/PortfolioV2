@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import ParentSection from "../../Components/ParentSection";
 import { SkillsData, type SkillItem } from "../../Data/skillsData";
 import useGetFilteredSkills from "./hooks/getFilteredSkills";

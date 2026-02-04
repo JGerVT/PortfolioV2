@@ -1,8 +1,6 @@
-import React from "react";
 import LogoSVG from "../../Resources/Logo.svg";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
-import { SmoothScrollToElement } from "../../Utility/utility";
 import ParentSection from "../../Components/ParentSection";
 
 export default function Footer() {
@@ -34,7 +32,7 @@ function Logo() {
             <div className="flex items-center gap-3">
                 <img src={LogoSVG} alt="Logo" className="w-9" />
                 <div>
-                    <p className="text-lg font-semibold text-white">Jesse</p>
+                    <p className="text-white text-lg font-semibold">Jesse</p>
                     <p className="-mt-2 text-lg font-semibold text-primary">
                         Germain
                     </p>
@@ -55,7 +53,7 @@ function Resources() {
                 Attributions
             </p>
             <a
-                className="text-sm text-secondaryText transition-colors duration-200 hover:text-white"
+                className="hover:text-white text-sm text-secondaryText transition-colors duration-200"
                 href="https://www.vecteezy.com/free-vector/coder"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -63,7 +61,7 @@ function Resources() {
                 Coder Vectors by Vecteezy
             </a>
             <a
-                className="text-sm text-secondaryText transition-colors duration-200 hover:text-white"
+                className="hover:text-white text-sm text-secondaryText transition-colors duration-200"
                 href="https://react-icons.github.io/react-icons/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -80,7 +78,7 @@ function Links() {
             <p className="mb-1 text-sm font-semibold text-primary">Connect</p>
             <div className="flex gap-3">
                 <a
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-white transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
+                    className="text-white flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
                     href="https://www.linkedin.com/in/jesse-germain-a6351126b/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -89,7 +87,7 @@ function Links() {
                     <FaLinkedin size={20} />
                 </a>
                 <a
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-white transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
+                    className="text-white flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
                     href="https://github.com/JGerVT"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -98,7 +96,7 @@ function Links() {
                     <FaGithub size={20} />
                 </a>
                 <a
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-white transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
+                    className="text-white flex h-11 w-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 transition-all duration-300 hover:scale-110 hover:border-primary/50 hover:bg-primary/20"
                     href="mailto:JGermainContact@gmail.com"
                     aria-label="Email"
                 >

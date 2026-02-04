@@ -3,7 +3,7 @@ import { ScrollboxContainer } from "../.././Pages/PastWorks/components/Scrollbox
 import { useProjectContext } from "../../ProjectProvider";
 import { projectsData } from "../../Data/projectsData";
 import { IoClose } from "react-icons/io5";
-import { FaCalendar, FaRegCalendar } from "react-icons/fa6";
+import { FaRegCalendar } from "react-icons/fa6";
 
 export function ShowProjectInfo() {
     const { currentProjectViewing, setCurrentProjectViewing } =
@@ -45,12 +45,12 @@ export function ShowProjectInfo() {
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, []);
+    }, [setCurrentProjectViewing]);
 
     return (
         <div
             // Removed backdrop blur because it's slow on firefox
-            className="bg-black/95 fixed bottom-0 left-0 right-0 top-0 z-[25] pt-[140px]"
+            className="fixed bottom-0 left-0 right-0 top-0 z-[25] bg-black/95 pt-[140px]"
             style={{
                 transition: "opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                 opacity: currentProjectViewing === "" ? 0 : 1,
@@ -121,7 +121,7 @@ function CloseBTN(props: { containerRef?: React.RefObject<HTMLDivElement> }) {
         handleResize();
 
         return () => window.removeEventListener("resize", handleResize);
-    }, []);
+    }, [props.containerRef]);
 
     return (
         <button
@@ -256,7 +256,7 @@ function CreatePageContent(props: { projectData?: ProjectData }) {
 
 function ImageViewer(props: { projectData?: ProjectData }) {
     return (
-        <div className="bg-black/40 shadow-black/50 mx-auto max-w-[700px] overflow-hidden rounded-xl border border-primary/30 shadow-2xl">
+        <div className="mx-auto max-w-[700px] overflow-hidden rounded-xl border border-primary/30 bg-black/40 shadow-2xl shadow-black/50">
             <ScrollboxContainer
                 mainTitle=""
                 subTitle=""

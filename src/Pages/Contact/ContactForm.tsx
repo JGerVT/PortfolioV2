@@ -79,7 +79,7 @@ export function ContactForm() {
 
     // Code Source: https://stackoverflow.com/a/7635612
     function validateEmail(email: string) {
-        var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+        var reg = /^([A-Za-z0-9_\-.])@([A-Za-z0-9_\-.])\.([A-Za-z]{2,4})$/;
 
         if (reg.test(email) === false) {
             return false;

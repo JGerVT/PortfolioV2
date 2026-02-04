@@ -1,5 +1,4 @@
-import { useEffect, useRef } from "react";
-import BottomWave from "../../Resources/BottomWave.svg";
+import { useEffect, useRef, useMemo } from "react";
 
 interface BlobConfig {
     count: number;
@@ -68,7 +67,7 @@ export function HomeBackground() {
             radius: 600, // Size of cursor blob in pixels
             opacity: 0.15, // Opacity of cursor blob (0-1)
             color: "#8094F3", // Color of cursor blob
-            lag: .9, // Smoothness of follow (0-1, higher = more lag/smoother)
+            lag: 0.9, // Smoothness of follow (0-1, higher = more lag/smoother)
             blurAmount: 10, // Blur amount for cursor blob
         },
     };
@@ -107,14 +106,18 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
     // Merge user config with defaults
-    const config = { ...defaultConfig, ...userConfig };
+    const config = useMemo(
+        () => ({ ...defaultConfig, ...userConfig }),
+        [userConfig],
+    );
 
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
         // Detect Firefox
-        const isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
+        const isFirefox =
+            navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
 
         // Optimize canvas context
         const ctx = canvas.getContext("2d", {
@@ -129,21 +132,22 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
         // Firefox needs significantly lower FPS
         const targetFPS = isFirefox ? 20 : 30;
         const frameInterval = 1000 / targetFPS;
-        
+
         // Drastically reduce blur on Firefox
-        const effectiveBlurAmount = isFirefox 
-            ? Math.min(config.blurAmount * 0.5, 60) 
+        const effectiveBlurAmount = isFirefox
+            ? Math.min(config.blurAmount * 0.5, 60)
             : config.blurAmount;
-        
+
         // Cursor blob blur (also reduced on Firefox)
         const effectiveCursorBlur = isFirefox
             ? 0
             : config.cursorBlob.blurAmount;
-        
+
         // Reduce blob count on Firefox if needed
-        const effectiveBlobCount = isFirefox && config.count > 6 
-            ? Math.ceil(config.count * 0.75) 
-            : config.count;
+        const effectiveBlobCount =
+            isFirefox && config.count > 6
+                ? Math.ceil(config.count * 0.75)
+                : config.count;
 
         // Cursor tracking
         let mouseX = -1000;
@@ -163,17 +167,19 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
         };
 
         if (config.cursorBlob.enabled) {
-            window.addEventListener('mousemove', handleMouseMove);
-            canvas.addEventListener('mouseleave', handleMouseLeave);
+            window.addEventListener("mousemove", handleMouseMove);
+            canvas.addEventListener("mouseleave", handleMouseLeave);
         }
 
         // Set canvas size
-        // const resizeCanvas = () => {
-        //     canvas.width = window.innerWidth;
-        //     canvas.height = window.innerHeight;
-        // };
-        // resizeCanvas();
+        const resizeCanvas = () => {
+            canvas.width = 1920;
+            canvas.height = 1080;
+        };
+        resizeCanvas();
         // window.addEventListener("resize", resizeCanvas);
+        // canvas.width = 1920;
+        // canvas.height = 1080;
 
         // Generate blobs with better distribution
         const generateBlobs = () => {
@@ -311,19 +317,35 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
                     config.cursorBlob.radius,
                 );
 
-                const cursorOpacity1 = Math.round(config.cursorBlob.opacity * 221)
+                const cursorOpacity1 = Math.round(
+                    config.cursorBlob.opacity * 221,
+                )
                     .toString(16)
                     .padStart(2, "0");
-                const cursorOpacity2 = Math.round(config.cursorBlob.opacity * 170)
+                const cursorOpacity2 = Math.round(
+                    config.cursorBlob.opacity * 170,
+                )
                     .toString(16)
                     .padStart(2, "0");
 
-                cursorGradient.addColorStop(0, config.cursorBlob.color + cursorOpacity1);
-                cursorGradient.addColorStop(0.5, config.cursorBlob.color + cursorOpacity2);
+                cursorGradient.addColorStop(
+                    0,
+                    config.cursorBlob.color + cursorOpacity1,
+                );
+                cursorGradient.addColorStop(
+                    0.5,
+                    config.cursorBlob.color + cursorOpacity2,
+                );
                 cursorGradient.addColorStop(1, config.cursorBlob.color + "00");
 
                 ctx.beginPath();
-                ctx.arc(cursorX, cursorY, config.cursorBlob.radius, 0, Math.PI * 2);
+                ctx.arc(
+                    cursorX,
+                    cursorY,
+                    config.cursorBlob.radius,
+                    0,
+                    Math.PI * 2,
+                );
                 ctx.fillStyle = cursorGradient;
                 ctx.fill();
             }
@@ -337,8 +359,8 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
         return () => {
             // window.removeEventListener("resize", resizeCanvas);
             if (config.cursorBlob.enabled) {
-                window.removeEventListener('mousemove', handleMouseMove);
-                canvas.removeEventListener('mouseleave', handleMouseLeave);
+                window.removeEventListener("mousemove", handleMouseMove);
+                canvas.removeEventListener("mouseleave", handleMouseLeave);
             }
             cancelAnimationFrame(animationFrameId);
         };
@@ -348,7 +370,7 @@ function BlobAnimation({ config: userConfig }: BlobAnimationProps) {
         <canvas
             ref={canvasRef}
             className="absolute inset-0 h-full w-full"
-            style={{ 
+            style={{
                 willChange: "transform",
                 transform: "translateZ(0)", // Force GPU acceleration
             }}

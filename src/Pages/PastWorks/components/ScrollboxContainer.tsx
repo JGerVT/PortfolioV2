@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BiSolidRightArrow } from "react-icons/bi";
 import styled from "styled-components";
 
@@ -13,23 +13,23 @@ export function ScrollboxContainer(props: {
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const GameContainer = useRef<HTMLDivElement>(null);
 
-    function ScrollBoxRight() {
+    const ScrollBoxRight = useCallback(() => {
         if (GameContainer.current?.children) {
             GameContainer.current.focus();
             scrollToNearestItem(
                 GameContainer.current.getBoundingClientRect().width,
             );
         }
-    }
+    }, []);
 
-    function ScrollBoxLeft() {
+    const ScrollBoxLeft = useCallback(() => {
         if (GameContainer.current?.children) {
             GameContainer.current.focus();
             scrollToNearestItem(
                 -GameContainer.current.getBoundingClientRect().width,
             );
         }
-    }
+    }, []);
 
     function scrollToNearestItem(scrollPositionOffset: number) {
         const scrollBox = GameContainer.current;
@@ -154,7 +154,7 @@ export function ScrollboxContainer(props: {
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, []);
+    }, [canScrollLeft, canScrollRight, ScrollBoxLeft, ScrollBoxRight]);
 
     useEffect(() => {
         if (!props.focusOnInit) return;
