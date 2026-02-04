@@ -1,5 +1,5 @@
 import { FaGithub } from "react-icons/fa";
-import { FaDownload } from "react-icons/fa6";
+import { FaDownload, FaPlay } from "react-icons/fa6";
 
 export const projectsData: ProjectData[] = [
     {
@@ -35,7 +35,7 @@ export const projectsData: ProjectData[] = [
         ],
         projectLinks: [
             {
-                linkIcon: <FaGithub />,
+                linkIcon: <FaPlay />,
                 linkName: "Demo",
                 linkURL: "https://cloudnote-flame.vercel.app/",
             },
@@ -43,9 +43,10 @@ export const projectsData: ProjectData[] = [
                 linkIcon: <FaGithub />,
                 linkName: "GitHub",
                 linkURL: "https://github.com/JGerVT/cloudnote",
-            }
+            },
         ],
-        projectDate: "Jun, 2025 - ",
+        projectDate: "2025-",
+        // projectDate: "Jun, 2025-",
     },
     {
         projectName: "Habit Tracker",
@@ -86,17 +87,18 @@ export const projectsData: ProjectData[] = [
         ],
         projectLinks: [
             {
-                linkIcon: <FaGithub />,
-                linkName: "GitHub",
-                linkURL: "https://github.com/JGerVT/Habit-Tracker-V2",
-            },
-            {
                 linkIcon: <FaDownload />,
                 linkName: "Download",
                 linkURL: "https://github.com/JGerVT/Habit-Tracker-V2/releases",
             },
+            {
+                linkIcon: <FaGithub />,
+                linkName: "GitHub",
+                linkURL: "https://github.com/JGerVT/Habit-Tracker-V2",
+            },
         ],
-        projectDate: "Jan, 2024 - ",
+        projectDate: "2024-2025",
+        // projectDate: "Jan, 2024 - ",
     },
     {
         projectName: "Random Image Selector",
@@ -137,18 +139,19 @@ export const projectsData: ProjectData[] = [
 `,
             },
         ],
-        projectDate: "Apr, 2025",
+        projectDate: "2025",
+        // projectDate: "Apr, 2025",
         projectLinks: [
+            {
+                linkIcon: <FaDownload />,
+                linkName: "Download",
+                linkURL:
+                    "https://github.com/JGerVT/Random-Image-Selector/releases/tag/Release",
+            },
             {
                 linkIcon: <FaGithub />,
                 linkName: "GitHub",
                 linkURL: "https://github.com/JGerVT/Random-Image-Selector",
-            },
-            {
-                linkIcon: <FaDownload size={"15px"} className="pb-[1px]" />,
-                linkName: "Download",
-                linkURL:
-                    "https://github.com/JGerVT/Random-Image-Selector/releases/tag/Release",
             },
         ],
     },
@@ -179,18 +182,19 @@ export const projectsData: ProjectData[] = [
 `,
             },
         ],
-        projectDate: "Apr, 2025",
+        projectDate: "2025",
+        // projectDate: "Apr, 2025",
         projectLinks: [
+            {
+                linkName: "Download",
+                linkIcon: <FaDownload />,
+                linkURL:
+                    "https://github.com/JGerVT/clipboard-translator/releases/tag/Releases",
+            },
             {
                 linkIcon: <FaGithub />,
                 linkName: "GitHub",
                 linkURL: "https://github.com/JGerVT/clipboard-translator",
-            },
-            {
-                linkName: "Download",
-                linkIcon: <FaDownload size={"15px"} className="pb-[1px]" />,
-                linkURL:
-                    "https://github.com/JGerVT/clipboard-translator/releases/tag/Releases",
             },
         ],
     },
@@ -217,17 +221,18 @@ export const projectsData: ProjectData[] = [
         ],
         projectLinks: [
             {
+                linkIcon: <FaPlay />,
+                linkName: "Demo",
+                linkURL: "https://jgervt.github.io/Portfolio/",
+            },
+            {
                 linkIcon: <FaGithub />,
                 linkName: "GitHub",
                 linkURL: "https://github.com/JGerVT/Portfolio",
             },
-            {
-                linkIcon: <FaGithub />,
-                linkName: "Demo",
-                linkURL: "https://jgervt.github.io/Portfolio/",
-            },
         ],
-        projectDate: "Jan, 2024 - ",
+        projectDate: "2024-",
+        // projectDate: "Jan, 2024 - ",
     },
     // {
     //     projectName: "VGDB",
@@ -263,17 +268,18 @@ export const projectsData: ProjectData[] = [
         textBlocks: [],
         projectLinks: [
             {
-                linkIcon: <FaGithub />,
-                linkName: "GitHub",
-                linkURL: "https://github.com/JGerVT/InspireCanvas",
-            },
-            {
-                linkIcon: <FaDownload size={"15px"} className="pb-[1px]" />,
+                linkIcon: <FaDownload />,
                 linkName: "Download",
                 linkURL:
                     "https://github.com/JGerVT/InspireCanvas/releases/tag/v0.1.1",
             },
+            {
+                linkIcon: <FaGithub />,
+                linkName: "GitHub",
+                linkURL: "https://github.com/JGerVT/InspireCanvas",
+            },
         ],
-        projectDate: "Oct, 2022 - Dec, 2023",
+        // projectDate: "Oct, 2022 - Dec, 2023",
+        projectDate: "2022-2023",
     },
 ];

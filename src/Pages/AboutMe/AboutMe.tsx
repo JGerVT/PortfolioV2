@@ -1,175 +1,107 @@
-import React from "react";
-import Placeholder from "../../Resources/placeholderProfile.png";
-import { MdOutlineEmail } from "react-icons/md";
-import { CiLinkedin } from "react-icons/ci";
-import { VscGithub } from "react-icons/vsc";
-import { FaMusic } from "react-icons/fa6";
-import { IoLogoGameControllerB } from "react-icons/io";
-import { FaBookOpen } from "react-icons/fa";
+import React, { useEffect, useRef, useState } from "react";
+import { FaDatabase, FaDisplay } from "react-icons/fa6";
 import { FaCode } from "react-icons/fa";
 import ParentSection from "../../Components/ParentSection";
-import { IoLocationSharp } from "react-icons/io5";
+
+const data = {
+    aboutMeDescription:
+        "React and TypeScript developer building cross-platform web and Electron apps with Node.js backends, backed by UI/UX prototyping capabilities in Figma. Focuses on end-to-end delivery—from interface design to database architecture and cloud integration.",
+    InfoCards: [
+        {
+            icon: <FaCode size={26} />,
+            name: "Full-Stack",
+            description:
+                "End-to-end development of web and desktop applications, including frontend UI, backend logic, authentication, and data persistence.",
+        },
+        {
+            icon: <FaDatabase size={22} />,
+            name: "UI/UX",
+            description:
+                "Design and delivery of responsive user interfaces from sketch to production, with a focus on usability, visual clarity, and cross-platform consistency.",
+        },
+        {
+            icon: <FaDisplay size={22} />,
+            name: "Desktop",
+            description:
+                "Development of cross-platform desktop applications using Electron and Tauri, integrating frontend interfaces with backend logic and system APIs.",
+        },
+    ],
+};
 
 export default function AboutMe() {
     return (
-        <ParentSection sectionID="About" paddingY="0px">
-            <div className="flex justify-between py-[100px] pt-[50px] max-lg:flex-col max-lg:py-[35px]">
-                <div id="LeftAboutSection" className="self-center lg:pr-16">
-                    <AboutMeProfilePicture />
-                </div>
-                <div
-                    id="RightAboutSection"
-                    className="max-w-[800px] space-y-[50px] pb-1 text-left"
-                >
-                    <AboutMeInfo />
-                    <AboutMeLinks />
-                    <AboutMeInterests />
-                </div>
+        <ParentSection
+            sectionID="About"
+            topic="About Me"
+            secondaryTopic="What I Do"
+            description={data.aboutMeDescription}
+        >
+            <div className="flex flex-wrap justify-center gap-6 pt-16 lg:justify-between">
+                {data.InfoCards.map((card, index) => (
+                    <InfoCards
+                        key={index}
+                        icon={card.icon}
+                        name={card.name}
+                        description={card.description}
+                        delay={index * 100}
+                    />
+                ))}
             </div>
         </ParentSection>
     );
 }
 
-function AboutMeProfilePicture() {
-    return (
-        <div className="relative my-4 overflow-hidden p-3">
-            <img
-                src={Placeholder}
-                alt="Profile"
-                className="w-[270px] min-w-[270px] object-cover object-center"
-            />
-
-            <div className="absolute left-0 top-0 h-[50px] w-[50px] border-l-2 border-t-2 border-[#3b61f8]" />
-            <div className="absolute bottom-0 right-0 h-[50px] w-[50px] border-b-2 border-r-2 border-[#3b61f8]" />
-        </div>
-    );
-}
-
-function AboutMeInfo() {
-    return (
-        <div id="AboutMeInfo">
-            <p className="text-lg text-[#5594F2]">Info</p>
-            <p className="pb-4 text-2xl font-semibold text-white">About Me</p>
-            {/* <div className="flex self-center min-[1000px]:hidden pb-5 justify-center">
-                <AboutMeProfilePicture />
-            </div> */}
-            <p className="text-base text-[#c4c4c4]">
-                Full-stack developer specializing in React/TypeScript applications with experience across web and desktop platforms. I've built cloud-integrated applications using modern tech stacks including Electron, Node.js, and various databases.<br/><br/>
-
-My diverse programming background (Python, Java, C#) and design skills (Figma, Adobe XD) enable me to approach projects holistically—from technical implementation to user experience. I focus on delivering performant, scalable solutions with a strong emphasis on clean code and best practices. 
-            </p>
-        </div>
-    );
-}
-
-function AboutMeLinks() {
-    const AboutMeData = [
-        {
-            icon: <IoLocationSharp color="white" size={"23px"} />,
-            name: "Location",
-            value: "USA, Vermont",
-        },
-        {
-            icon: <MdOutlineEmail color="white" size={"23px"} />,
-            name: "Email",
-            value: "JGermainContact@gmail.com",
-            link: "mailto:JGermainContact@gmail.com",
-        },
-        {
-            icon: <CiLinkedin color="white" size={"23px"} />,
-            name: "LinkedIn",
-            value: "Jesse Germain",
-            link: "https://www.linkedin.com/in/jesse-germain-a6351126b/",
-        },
-        {
-            icon: <VscGithub color="white" size={"23px"} />,
-            name: "GitHub",
-            value: "JGVT",
-            link: "https://github.com/JGerVT",
-        },
-    ];
-
-    return (
-        <div id="AboutMeLinks">
-            <div className="space-y-4">
-                {AboutMeData.map((data, i) => (
-                    <AboutMeContent
-                        key={"AboutMeLinks_" + i}
-                        icon={data.icon}
-                        name={data.name}
-                        value={data.value}
-                        link={data.link}
-                    />
-                ))}
-            </div>
-        </div>
-    );
-
-    function AboutMeContent(props: {
-        icon: React.JSX.Element;
-        name: string;
-        value: string;
-        link?: string;
-    }) {
-        return (
-            <div className="flex flex-wrap max-[400px]:flex-col">
-                <div className="flex w-[150px] flex-shrink-0 items-center space-x-4 pb-1">
-                    {props.icon}
-                    <p className="text-white">{props.name}</p>
-                </div>
-                {props.link && props.link !== "" ? (
-                    <a
-                        className="min-w-[250px] text-[#5594F2] underline"
-                        href={props.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        {props.value}
-                    </a>
-                ) : (
-                    <p className="min-w-[250px] text-[#5594F2]">
-                        {props.value}
-                    </p>
-                )}
-            </div>
+function InfoCards(props: {
+    icon: React.JSX.Element;
+    name: string;
+    description: string;
+    delay?: number;
+}) {
+    const [isVisible, setIsVisible] = useState(false);
+    const cardRef = useRef<HTMLDivElement>(null);
+    
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.disconnect();
+                }
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px",
+            },
         );
-    }
-}
-
-const AboutMeData = [
-    { icon: <FaCode color="white" size={"23px"} />, name: "Programming" },
-    { icon: <FaMusic color="white" size={"23px"} />, name: "Music" },
-    {
-        icon: <IoLogoGameControllerB color="white" size={"23px"} />,
-        name: "Gaming",
-    },
-    { icon: <FaBookOpen color="white" size={"23px"} />, name: "Learning" },
-];
-
-function AboutMeInterests() {
+        
+        if (cardRef.current) {
+            observer.observe(cardRef.current);
+        }
+        
+        return () => observer.disconnect();
+    }, []);
+    
     return (
-        <div id="AboutMeInterests">
-            <p className="pb-4 text-lg font-semibold text-white">
-                My Interests
-            </p>
-            <div className="flex justify-between max-xl:flex-col max-xl:space-y-4">
-                {AboutMeData.map((data, i) => (
-                    <AboutMeInterest
-                        icon={data.icon}
-                        Name={data.name}
-                        key={"Interests_" + i}
-                    />
-                ))}
-            </div>
-        </div>
-    );
-
-    function AboutMeInterest(props: { icon: React.JSX.Element; Name: string }) {
-        return (
-            <div className="flex space-x-4">
+        <div
+            ref={cardRef}
+            className={`flex h-[260px] w-full max-w-[380px] flex-col items-center rounded-lg border border-primary bg-secondaryBG/70 p-4 py-8 text-center transition-all duration-700 ease-out ${
+                isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-8 opacity-0"
+            }`}
+            style={{
+                transitionDelay: isVisible ? `${props.delay || 0}ms` : "0ms",
+            }}
+        >
+            <div
+                className="mb-4 flex h-[50px] w-[50px] items-center justify-center rounded-lg bg-primary/20 text-primary"
+            >
                 {props.icon}
-                <p className="text-white">{props.Name}</p>
             </div>
-        );
-    }
+            <p className="mb-3 text-xl font-bold">{props.name}</p>
+            <p className="text-sm leading-relaxed text-secondaryText">
+                {props.description}
+            </p>
+        </div>
+    );
 }

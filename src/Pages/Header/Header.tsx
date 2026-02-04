@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Logo from "../../Resources/Logo.svg";
-import { SmoothScrollToElement, getCoords } from "../../Utility/utility";
+import { SmoothScrollToElement } from "../../Utility/utility";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { useProjectContext } from "../../App";
+import { IoClose } from "react-icons/io5";
+import { useProjectContext } from "../../ProjectProvider";
+import { useGetSelectedNav } from "./hooks/useGetSelectedNav";
 
 export default function Header() {
-    const { setCurrentProjectViewing } =
-    useProjectContext();
-
+    const { setCurrentProjectViewing } = useProjectContext();
     return (
-        <nav className="fixed flex h-16 justify-center items-center bg-[#000000de] w-full top-0 z-50 backdrop-blur-sm select-none"
-            onClick={()=>{setCurrentProjectViewing("")}}
-        
+        <nav
+            className="fixed top-0 z-50 flex h-14 w-full select-none items-center justify-center bg-[#0e111dbd] backdrop-blur-lg"
+            onClick={() => {
+                setCurrentProjectViewing("");
+            }}
         >
-            <div className="flex px-10 grow h-full max-sm:px-4 justify-between">
+            <div className="flex h-full grow justify-between px-10 max-sm:px-4">
                 <LeftLogo />
-                <ul className=" text-gray-300 h-full hidden lg:flex">
-                    <LinksSection />
-                </ul>
+                <LinksSection />
                 <LinksSectionDropDown />
             </div>
         </nav>
@@ -26,123 +26,135 @@ export default function Header() {
 
 function LinksSectionDropDown() {
     const [isCollapsed, setIsCollapsed] = useState(true);
+    const { selectedNav } = useGetSelectedNav(navItems);
 
     return (
-        <button
-            className="hidden max-lg:flex w-[40px] justify-center items-center"
-            onClick={() => {
-                setIsCollapsed(!isCollapsed);
-            }}
-        >
-            <GiHamburgerMenu color="#3B61F8" size={"20px"} />
-            <div
-                className="dropdownWrapper absolute top-full right-0 grid transition-all ease-in-out duration-200"
-                style={{ gridTemplateRows: !isCollapsed ? "1fr" : "0fr" }}
-            >
-                <div className="dropDown overflow-hidden w-[250px] bg-[#101219] rounded-bl-lg">
-                    <ul className="flex flex-col text-gray-300 h-full my-2 px-6 mb-[20px]">
-                        <LinksSection />
-                    </ul>
-                </div>
-            </div>
-        </button>
-    );
-}
-
-function LinksSection() {
-    const [selectedNav, setSelectedNav] = useState<string>("");
-    const scrollPosOffset = -300;
-
-    useEffect(() => {
-        //* Used for tracking the scroll position and setting the highlighted header bar.
-        const About = document.querySelector("#About");
-        const Education = document.querySelector("#Education");
-        const Skills = document.querySelector("#Skills");
-        const Projects = document.querySelector("#Projects");
-        const Contact = document.querySelector("#Contact");
-
-        const handleScroll = () => {
-            const scrollPos = document.documentElement.scrollTop;
-
-            // For each section, check if scroll is before next section.
-            if (
-                About !== null &&
-                scrollPos <= getCoords(About).top + scrollPosOffset
-            ) {
-                setSelectedNav("Home");
-            } else if (
-                Projects !== null &&
-                scrollPos <= getCoords(Projects).top + scrollPosOffset
-            ) {
-                setSelectedNav("About");
-            } else if (
-                Education !== null &&
-                scrollPos <= getCoords(Education).top + scrollPosOffset
-            ) {
-                setSelectedNav("Projects");
-            } else if (
-                Skills !== null &&
-                scrollPos <= getCoords(Skills).top + scrollPosOffset
-            ) {
-                setSelectedNav("Education");
-            } else if (
-                Contact !== null &&
-                scrollPos <= getCoords(Contact).top + scrollPosOffset
-            ) {
-                setSelectedNav("Skills");
-            } else {
-                setSelectedNav("");
-            }
-        };
-
-        handleScroll();
-        window.addEventListener("scroll", handleScroll);
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
-    return (
-        // <ul className="flex text-gray-300 h-full max-[1000px]:hidden">
         <>
-            <Links title="Home" selectedNav={selectedNav} />
-            <Links title="About" selectedNav={selectedNav} />
-            <Links title="Projects" selectedNav={selectedNav} />
-            <Links title="Education" selectedNav={selectedNav} />
-            <Links title="Skills" selectedNav={selectedNav} />
-            <li
-                className="flex flex-1 h-full cursor-pointer items-center px-5 text-white max-lg:h-[50px]"
-                onClick={() => {
-                    SmoothScrollToElement("Contact");
+            <button
+                className="hidden items-center justify-center max-lg:flex"
+                onClick={(e) => {
+                    e.stopPropagation();
+                    setIsCollapsed(!isCollapsed);
+                }}
+                aria-label="Toggle menu"
+            >
+                {isCollapsed ? (
+                    <GiHamburgerMenu className="text-primary" size={20} />
+                ) : (
+                    <IoClose className="text-primary" size={24} />
+                )}
+            </button>
+
+            {/* Overlay */}
+            {!isCollapsed && (
+                <div
+                    className="fixed inset-0 top-14 bg-black/50 backdrop-blur-sm"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        setIsCollapsed(true);
+                    }}
+                />
+            )}
+
+            {/* Dropdown Menu */}
+            <div
+                className="fixed right-0 top-14 grid w-64 transition-all duration-300 ease-in-out"
+                style={{
+                    gridTemplateRows: !isCollapsed ? "1fr" : "0fr",
                 }}
             >
-                <div className="cursor-pointer bg-[#3b61f8] rounded-full px-7 h-[36px] flex items-center max-lg:mb-[20px]">
-                    <p>Contact</p>
+                <div className="overflow-hidden">
+                    <div className="border-l border-[#6B8BFF]/20 bg-[#0e111d] shadow-xl">
+                        <ul className="flex flex-col py-2">
+                            {navItems.map((nav) =>
+                                nav === "Contact" ? (
+                                    <MobileContactLink
+                                        key={nav}
+                                        nav={nav}
+                                        onClick={() => setIsCollapsed(true)}
+                                    />
+                                ) : (
+                                    <MobileLinks
+                                        key={nav}
+                                        title={nav}
+                                        selectedNav={selectedNav}
+                                        onClick={() => setIsCollapsed(true)}
+                                    />
+                                ),
+                            )}
+                        </ul>
+                    </div>
                 </div>
-            </li>
+            </div>
         </>
-        // </ul>
     );
 }
+
+const navItems = [
+    "Home",
+    "About",
+    "Skills",
+    "Projects",
+    "Education",
+    "Contact",
+];
+
+function LinksSection() {
+    const { selectedNav } = useGetSelectedNav(navItems);
+    return (
+        <ul className="hidden h-full text-gray-300 lg:flex">
+            {navItems.map((nav) =>
+                nav === "Contact" ? (
+                    <ContactLink key={nav} nav={nav} />
+                ) : (
+                    <Links key={nav} title={nav} selectedNav={selectedNav} />
+                ),
+            )}
+        </ul>
+    );
+}
+
 function Links(props: { title: string; selectedNav: string }) {
     function onClick() {
         SmoothScrollToElement(props.title);
     }
-
     return (
         <li
             id={`Link-${props.title}`}
-            className="flex flex-shrink-0 cursor-pointer h-full items-center px-5 border-transparent lg:border-b-2 lg:border-l-0 max-lg:border-l-2  max-lg:h-[50px]"
+            className={`flex h-[45px] flex-shrink-0 cursor-pointer items-center self-center border-transparent px-5 lg:border-b-2 ${
+                props.selectedNav === props.title
+                    ? "border-primary"
+                    : "border-[#00000000]"
+            }`}
             style={{
-                borderColor:
-                    props.selectedNav === props.title
-                        ? "#3b61f8"
-                        : "transparent",
                 color: props.selectedNav === props.title ? "white" : "",
             }}
             onClick={onClick}
         >
-            <p>{props.title}</p>
+            <p className="text-sm">{props.title}</p>
+        </li>
+    );
+}
+
+function MobileLinks(props: {
+    title: string;
+    selectedNav: string;
+    onClick: () => void;
+}) {
+    function handleClick() {
+        SmoothScrollToElement(props.title);
+        props.onClick();
+    }
+    return (
+        <li
+            className={`flex cursor-pointer items-center border-l-2 px-6 py-3 text-sm transition-colors duration-200 hover:bg-[#6B8BFF]/10 ${
+                props.selectedNav === props.title
+                    ? "border-primary"
+                    : "border-[#00000000]"
+            }`}
+            onClick={handleClick}
+        >
+            {props.title}
         </li>
     );
 }
@@ -150,16 +162,43 @@ function Links(props: { title: string; selectedNav: string }) {
 function LeftLogo() {
     return (
         <div
-            className="flex text-white items-center space-x-1 cursor-pointer"
+            className="flex cursor-pointer items-center space-x-1 text-white"
             onClick={() => {
                 SmoothScrollToElement("Home");
             }}
         >
-            <img src={Logo} alt="Logo" className="w-[34px] mr-3" />
-            <div className="flex space-x-[5px] max-[350px]:hidden ">
-                <p className="text-[20px]">{`<Jesse`}</p>
-                <p className="text-[20px] text-blue-500">{`Germain/>`}</p>
-            </div>
+            <img src={Logo} alt="Logo" className="mr-3 w-[34px]" />
         </div>
+    );
+}
+
+function ContactLink(props: { nav: string }) {
+    return (
+        <li
+            key={props.nav}
+            className="flex h-full flex-1 cursor-pointer items-center px-5 text-white"
+            onClick={() => SmoothScrollToElement("Contact")}
+        >
+            <div className="flex h-[36px] cursor-pointer items-center rounded-full bg-primary px-7">
+                <p>Contact</p>
+            </div>
+        </li>
+    );
+}
+
+function MobileContactLink(props: { nav: string; onClick: () => void }) {
+    function handleClick() {
+        SmoothScrollToElement("Contact");
+        props.onClick();
+    }
+    return (
+        <li className="px-6 py-3">
+            <div
+                className="flex h-[40px] cursor-pointer items-center justify-center rounded-lg bg-primary text-white transition-all duration-200 hover:bg-primary/90"
+                onClick={handleClick}
+            >
+                <p className="font-medium">Contact</p>
+            </div>
+        </li>
     );
 }

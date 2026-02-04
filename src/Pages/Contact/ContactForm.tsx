@@ -10,6 +10,7 @@ export function ContactForm() {
         subject: string;
         message: string;
     }>({ name: "", email: "", subject: "", message: "" });
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const { name, email, subject, message } = formData;
 
     function onChange(e: any) {
@@ -39,12 +40,14 @@ export function ContactForm() {
             return;
         }
 
+        setIsSubmitting(true);
+
         // Define the email parameters
         const params = {
             from_name: name,
             from_email: email,
-            to_name: "Jesse", // Replace with the recipient's email address
-            to_email: "jgermaincontact@gmail.com", // Replace with the recipient's email address
+            to_name: "Jesse",
+            to_email: "jgermaincontact@gmail.com",
             subject: "New Contact Form Submission",
             message: message,
         };
@@ -58,12 +61,19 @@ export function ContactForm() {
             )
             .then(
                 (result) => {
-                    toast.success("Email has been sent");
-                    setFormData({name: "", email: "", subject: "", message: "" });
+                    toast.success("Message sent successfully!");
+                    setFormData({
+                        name: "",
+                        email: "",
+                        subject: "",
+                        message: "",
+                    });
+                    setIsSubmitting(false);
                 },
                 (error) => {
-                    toast.error("An error occurred");
-                }
+                    toast.error("Failed to send message");
+                    setIsSubmitting(false);
+                },
             );
     }
 
@@ -79,60 +89,92 @@ export function ContactForm() {
     }
 
     return (
-        <form
-            className="flex-1 grid grid-cols-2 gap-x-5 gap-y-3 "
-            onSubmit={onSubmit}
-        >
-            <div className="col-span-1 max-md:col-span-2">
-                <p className="text-white pb-2 pl-3">Name</p>
-                <input
-                    value={name}
-                    id="name"
-                    type="text"
-                    onChange={onChange}
-                    className="w-full rounded  bg-black h-10 px-4"
-                />
+        <form className="space-y-5" onSubmit={onSubmit}>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div>
+                    <label
+                        htmlFor="name"
+                        className="mb-2 block text-sm text-secondaryText"
+                    >
+                        Name
+                    </label>
+                    <input
+                        value={name}
+                        id="name"
+                        type="text"
+                        onChange={onChange}
+                        className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                        placeholder="Your name"
+                    />
+                </div>
+                <div>
+                    <label
+                        htmlFor="email"
+                        className="mb-2 block text-sm text-secondaryText"
+                    >
+                        Email
+                    </label>
+                    <input
+                        value={email}
+                        id="email"
+                        onChange={onChange}
+                        type="email"
+                        className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                        placeholder="your@email.com"
+                    />
+                </div>
             </div>
-            <div className="col-span-1 max-md:col-span-2">
-                <p className="text-white pb-2 pl-3">Email</p>
-                <input
-                    value={email}
-                    id="email"
-                    onChange={onChange}
-                    alt="Email Input"
-                    type="email"
-                    className="w-full  rounded bg-black h-10 px-4"
-                />
-            </div>
-            <div style={{ gridColumn: "span 2" }}>
-                <p className="text-white pb-2 pl-3">Subject</p>
+
+            <div>
+                <label
+                    htmlFor="subject"
+                    className="mb-2 block text-sm text-secondaryText"
+                >
+                    Subject
+                </label>
                 <input
                     value={subject}
                     id="subject"
                     onChange={onChange}
-                    alt="Name Input"
                     type="text"
-                    className="w-full  rounded bg-black h-10 px-4"
+                    className="bg-black/40 text-white h-11 w-full rounded-lg border border-primary/25 px-4 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                    placeholder="What's this about?"
                 />
             </div>
-            <div style={{ gridColumn: "span 2" }}>
-                <p className="text-white pb-2 pl-3">Message</p>
+
+            <div>
+                <label
+                    htmlFor="message"
+                    className="mb-2 block text-sm text-secondaryText"
+                >
+                    Message
+                </label>
                 <textarea
                     value={message}
                     id="message"
                     onChange={onChange}
-                    className="w-full  rounded bg-black h-10 px-4 min-h-[150px]  py-2"
+                    rows={5}
+                    className="bg-black/40 text-white w-full rounded-lg border border-primary/25 px-4 py-3 transition-colors duration-200 placeholder:text-secondaryText/50 focus:border-[#6B8BFF]/50 focus:outline-none"
+                    placeholder="Your message..."
                 />
             </div>
+
             <button
-                className="mt-[6px] w-[150px] h-[45px]  h-50px text-center flex justify-center items-center rounded-full bg-[#3B61F8] cursor-pointer
-                    hover:brightness-110 transition-all duration-75 ease-in-out
-                "
+                className="text-white flex h-11 items-center gap-2 rounded-lg bg-[#6B8BFF]/20 px-6 font-medium transition-all duration-200 hover:bg-[#6B8BFF]/30 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                 type="submit"
-                onClick={() => {}}
+                disabled={isSubmitting}
             >
-                <BsFillSendFill className="mr-3" />
-                <p className="font-semibold">Submit</p>
+                {isSubmitting ? (
+                    <>
+                        <div className="border-white border-t-transparent h-4 w-4 animate-spin rounded-full border-2" />
+                        <span>Sending...</span>
+                    </>
+                ) : (
+                    <>
+                        <BsFillSendFill size={16} />
+                        <span>Send Message</span>
+                    </>
+                )}
             </button>
         </form>
     );

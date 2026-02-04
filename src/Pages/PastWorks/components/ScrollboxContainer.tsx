@@ -101,13 +101,15 @@ export function ScrollboxContainer(props: {
             scrollBox.addEventListener("scroll", handleScroll);
 
             // On scrollbox resize, update can scroll. This is necessary, otherwise it will not function properly
-            new ResizeObserver(() => {
+            const resizeObserver = new ResizeObserver(() => {
                 ScrollCheck();
-            }).observe(scrollBox);
+            });
+            resizeObserver.observe(scrollBox);
 
             // Cleanup: remove event listener when component unmounts
             return () => {
                 scrollBox.removeEventListener("scroll", handleScroll);
+                resizeObserver.disconnect();
             };
         }
     }, []);
@@ -117,23 +119,15 @@ export function ScrollboxContainer(props: {
             <div className="flex">
                 <button
                     onClick={ScrollBoxLeft}
-                    className="flex h-[25px] w-[25px] items-center justify-center rounded-l border border-[#3B61F8]"
-                    style={{
-                        backgroundColor: canScrollLeft
-                            ? "#3B61F8"
-                            : "transparent",
-                    }}
+                    className={`flex h-[25px] w-[25px] items-center justify-center rounded-l border border-primary ${canScrollLeft ? "bg-primary" : "bg-transparent"} `}
                 >
                     <BiSolidRightArrow color="white" className="rotate-180" />
                 </button>
                 <button
                     onClick={ScrollBoxRight}
-                    className="flex h-[25px] w-[25px] items-center justify-center rounded-r border border-[#3B61F8]"
-                    style={{
-                        backgroundColor: canScrollRight
-                            ? "#3B61F8"
-                            : "transparent",
-                    }}
+                    className={`flex h-[25px] w-[25px] items-center justify-center rounded-r border border-primary ${
+                        canScrollRight ? "bg-primary" : "bg-transparent"
+                    }`}
                 >
                     <BiSolidRightArrow color="white" className="" />
                 </button>
@@ -166,13 +160,13 @@ export function ScrollboxContainer(props: {
         if (!props.focusOnInit) return;
 
         GameContainer.current?.focus();
-    }, []);
+    }, [props.focusOnInit]);
 
     return (
         <div className="relative z-[1] h-full w-full">
             <div className="relative z-10 flex flex-[1.7] flex-col">
                 <div className="flex space-x-4">
-                    <p className="flex-1 text-lg text-[#5594F2]">
+                    <p className="flex-1 text-lg text-primary">
                         {props.mainTitle}
                     </p>
                     {!props.subTitle && !props.arrowsOnImage && (
@@ -182,7 +176,7 @@ export function ScrollboxContainer(props: {
                 {/* This div holds the projects title AND the scroll buttons */}
                 {props.subTitle && !props.arrowsOnImage && (
                     <div className="flex justify-between">
-                        <p className="pb-4 text-2xl font-semibold text-white">
+                        <p className="text-white pb-4 text-2xl font-semibold">
                             {props.subTitle}
                         </p>
                         {<ScrollButtons />}
@@ -213,10 +207,9 @@ export function ScrollboxContainer(props: {
                             onClick={ScrollBoxLeft}
                         >
                             <div className="scrollBoxLeftArrow">
-                                <div className="scrollButtonArrow h-[34px] w-[34px] translate-x-[5px] rounded-full bg-black" />
+                                <div className="scrollButtonArrow bg-black/50 h-[34px] w-[34px] translate-x-[5px] rounded-full" />
                                 <BiSolidRightArrow
-                                    color="white"
-                                    className="scrollButtonArrow"
+                                    className="scrollButtonArrow text-primary/50"
                                     size={20}
                                 />
                             </div>
@@ -229,10 +222,9 @@ export function ScrollboxContainer(props: {
                             onClick={ScrollBoxRight}
                         >
                             <div className="scrollBoxRightArrow relative">
-                                <div className="scrollButtonArrow h-[34px] w-[34px] translate-x-[5px] rounded-full bg-black" />
+                                <div className="scrollButtonArrow bg-black/50 h-[34px] w-[34px] translate-x-[5px] rounded-full" />
                                 <BiSolidRightArrow
-                                    color="white"
-                                    className="scrollButtonArrow"
+                                    className="scrollButtonArrow text-primary/75 hover:text-primary"
                                     size={20}
                                 />
                             </div>
@@ -253,7 +245,7 @@ const ScrollBTNArrow = styled.div<{
     display: flex;
     top: 0;
     height: 100%;
-    transition: opacity 0.1s ease-in-out;
+    transition: opacity 0.3s ease-in-out;
 
     .scrollBoxLeftArrow,
     .scrollBoxRightArrow {
@@ -265,41 +257,39 @@ const ScrollBTNArrow = styled.div<{
 
     .scrollBoxLeftArrow {
         cursor: ${(state) => (state.$canScrollLeft ? "pointer" : "auto")};
-
-        opacity: ${(state) => (state.$canScrollLeft ? ".8" : ".1")};
+        opacity: ${(state) => (state.$canScrollLeft ? ".9" : ".2")};
     }
+
     .scrollBoxRightArrow {
         cursor: ${(state) => (state.$canScrollRight ? "pointer" : "auto")};
-
-        opacity: ${(state) => (state.$canScrollRight ? ".8" : ".1")};
+        opacity: ${(state) => (state.$canScrollRight ? ".9" : ".2")};
     }
 
     .scrollBoxLeftArrow > .scrollButtonArrow {
         position: absolute;
-        left: 10px;
+        left: 12px;
         rotate: 180deg;
     }
 
     .scrollBoxRightArrow > .scrollButtonArrow {
         position: absolute;
-        right: 10px;
+        right: 12px;
     }
 
     &:hover {
         .scrollBoxLeftArrow {
-            opacity: ${(state) => (state.$canScrollLeft ? ".8" : "")};
-
+            opacity: ${(state) => (state.$canScrollLeft ? "1" : ".2")};
             background-image: ${(state) =>
                 state.$canScrollLeft
-                    ? "linear-gradient(to right, #ffffff11, transparent)"
+                    ? "linear-gradient(to right, #6279ec13, transparent)"
                     : ""};
         }
-        .scrollBoxRightArrow {
-            opacity: ${(state) => (state.$canScrollRight ? ".8" : "")};
 
+        .scrollBoxRightArrow {
+            opacity: ${(state) => (state.$canScrollRight ? "1" : ".2")};
             background-image: ${(state) =>
                 state.$canScrollRight
-                    ? "linear-gradient(to left, #ffffff11, transparent)"
+                    ? "linear-gradient(to left, #6279ec13, transparent)"
                     : ""};
         }
     }

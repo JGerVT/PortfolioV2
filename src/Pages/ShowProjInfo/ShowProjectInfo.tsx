@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ScrollboxContainer } from "../.././Pages/PastWorks/components/ScrollboxContainer";
-import { useProjectContext } from "../../App";
+import { useProjectContext } from "../../ProjectProvider";
 import { projectsData } from "../../Data/projectsData";
 import { IoClose } from "react-icons/io5";
+import { FaCalendar, FaRegCalendar } from "react-icons/fa6";
 
 export function ShowProjectInfo() {
     const { currentProjectViewing, setCurrentProjectViewing } =
@@ -10,6 +11,7 @@ export function ShowProjectInfo() {
     const [projData, setProjData] = useState<ProjectData | undefined>(
         undefined,
     );
+    const [isVisible, setIsVisible] = useState(false);
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
@@ -22,7 +24,11 @@ export function ShowProjectInfo() {
 
             // Prevent scrolling when showing content
             document.body.style.overflow = "hidden";
+
+            // Trigger animation after a brief delay
+            setTimeout(() => setIsVisible(true), 50);
         } else {
+            setIsVisible(false);
             document.body.style.overflow = "unset";
         }
     }, [currentProjectViewing]);
@@ -43,9 +49,10 @@ export function ShowProjectInfo() {
 
     return (
         <div
-            className="fixed bottom-0 left-0 right-0 top-0 z-[25] bg-[#111111] bg-opacity-90 backdrop-blur-xl"
+            // Removed backdrop blur because it's slow on firefox
+            className="bg-black/95 fixed bottom-0 left-0 right-0 top-0 z-[25] pt-[140px]"
             style={{
-                transition: "all .2s ease-in-out",
+                transition: "opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                 opacity: currentProjectViewing === "" ? 0 : 1,
                 pointerEvents: currentProjectViewing === "" ? "none" : "all",
             }}
@@ -53,11 +60,19 @@ export function ShowProjectInfo() {
                 setCurrentProjectViewing("");
             }}
         >
-            <div className="ProjectInfo absolute bottom-0 left-0 right-0 top-[62px] overflow-auto pt-[25px]">
+            <div className="ProjectInfo absolute bottom-0 left-0 right-0 top-[62px] overflow-auto pt-6 md:pt-[25px]">
                 <CloseBTN containerRef={containerRef} />
                 <div
                     ref={containerRef}
-                    className="mx-auto mb-6 w-[88%] max-w-[900px]"
+                    className={`mx-auto mb-12 w-[92%] max-w-[850px] transition-all duration-500 ${
+                        isVisible
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-8 opacity-0"
+                    }`}
+                    style={{
+                        transitionTimingFunction:
+                            "cubic-bezier(0.4, 0, 0.2, 1)",
+                    }}
                     onClick={(e) => {
                         e.stopPropagation();
                     }}
@@ -65,14 +80,18 @@ export function ShowProjectInfo() {
                     {currentProjectViewing !== "" && (
                         <>
                             <ImageViewer projectData={projData} />
-                            <div className="flex justify-between gap-2 pt-6">
+
+                            {/* Header Section with Tags and Date */}
+                            <div className="mt-8 flex flex-wrap items-start justify-between gap-4 border-b border-[#6B8BFF]/20 pb-6">
                                 <CreateTechnologies projectData={projData} />
                                 {projData?.projectDate && (
-                                    <div className="dateCreated shrink-0 text-sm text-white opacity-50">
+                                    <div className="flex items-center gap-2 rounded-lg bg-[#6B8BFF]/10 px-4 py-2 text-sm font-medium text-[#6B8BFF]/80">
+                                        <FaRegCalendar />
                                         {projData?.projectDate}
                                     </div>
                                 )}
                             </div>
+
                             <CreateProjectTitle projectData={projData} />
                             <CreatePageContent projectData={projData} />
                             <CreateLinks projectData={projData} />
@@ -93,44 +112,43 @@ function CloseBTN(props: { containerRef?: React.RefObject<HTMLDivElement> }) {
             let left =
                 props.containerRef?.current?.getClientRects()[0].right || 0;
 
-            console.log(window.innerWidth);
+            if (window.innerWidth < 600) left = left - 55;
 
-            if (window.innerWidth < 600) left = left - 15;
-
-            // const top = window.innerWidth < 1200 ? 70 : 80;
-            setCloseBTNPos({ x: left, y: 80 });
+            setCloseBTNPos({ x: left + 20, y: 70 });
         };
 
         window.addEventListener("resize", handleResize);
-
         handleResize();
+
+        return () => window.removeEventListener("resize", handleResize);
     }, []);
 
     return (
-        <div
-            className="fixed right-[80px] top-[80px] flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full bg-[#1f265c] opacity-80 transition hover:opacity-100"
+        <button
+            className="group fixed flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#6B8BFF]/30 bg-[#1f265c]/70 transition-all duration-300 hover:border-[#6B8BFF]/60"
             style={{
                 left: `${closeBTNPos.x}px`,
                 top: `${closeBTNPos.y}px`,
                 zIndex: 30,
             }}
             onClick={() => setCurrentProjectViewing("")}
+            aria-label="Close project details"
         >
-            <IoClose size={22} color="#525bf6" />
-        </div>
+            <IoClose size={24} color="#6B8BFF" />
+        </button>
     );
 }
 
 function CreateProjectTitle(props: { projectData?: ProjectData }) {
     return (
-        <div className="mt-0 flex flex-col">
-            <p className="mt-3 text-lg text-[#5594F2]">
+        <div className="mt-8 flex flex-col">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#6B8BFF]">
                 {props.projectData && props.projectData.projectType}
             </p>
-            <p className="pb-2 text-2xl font-semibold text-white">
+            <h1 className="text-white mb-4 text-4xl font-bold tracking-tight md:text-5xl">
                 {props.projectData && props.projectData.projectName}
-            </p>
-            <p className="whitespace-break-spaces pb-4 text-sm text-[#aaaaaa]">
+            </h1>
+            <p className="whitespace-break-spaces text-base leading-relaxed text-[#cccccc]">
                 {props.projectData && props.projectData.projectDescription}
             </p>
         </div>
@@ -139,13 +157,15 @@ function CreateProjectTitle(props: { projectData?: ProjectData }) {
 
 function CreateTechnologies(props: { projectData?: ProjectData }) {
     return (
-        <div className="flex flex-wrap">
+        <div className="flex flex-wrap gap-2">
             {props.projectData &&
-                props.projectData.technologies.map((val) => (
+                props.projectData.technologies.map((val, index) => (
                     <div
-                        className="my-[2px] mr-1 flex-grow-0 select-none rounded-sm border bg-[#3b61f83a] px-3 text-sm text-white"
-                        style={{ borderColor: "#3b61f870" }}
+                        className="text-white rounded-lg border border-[#6B8BFF]/30 bg-[#3b61f8]/20 px-4 py-2 text-sm font-medium"
                         key={val}
+                        style={{
+                            animationDelay: `${index * 50}ms`,
+                        }}
                     >
                         {val}
                     </div>
@@ -157,74 +177,86 @@ function CreateTechnologies(props: { projectData?: ProjectData }) {
 function CreateLinks(props: { projectData?: ProjectData }) {
     return (
         <>
-            {props.projectData && props.projectData.projectLinks && (
-                <>
-                    {/* <p className="text font-semibold text-white">Links</p> */}
-                    {props.projectData &&
-                        props.projectData.projectLinks?.map((val, index) => (
-                            <div
-                                key={index} // I know it's generally bad to use index as a key, but I'm doing this since the position of the items will not change
-                                className="mr-1 mt-3 inline-flex flex-grow-0 cursor-pointer select-none rounded border px-4 py-2 text-sm text-white"
-                                style={{ borderColor: "#3bf8806f" }}
-                            >
-                                <a
-                                    className="flex items-center justify-center gap-2"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    href={val.linkURL}
-                                >
-                                    <div className="flex h-[16px] items-center justify-center text-[16px]">
-                                        {val.linkIcon}
-                                    </div>
-                                    <p>{val.linkName}</p>
-                                </a>
-                            </div>
-                        ))}
-                </>
-            )}
+            {props.projectData &&
+                props.projectData.projectLinks &&
+                props.projectData.projectLinks.length > 0 && (
+                    <div className="mt-2 border-t border-[#6B8BFF]/20 pt-8">
+                        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-[#6B8BFF]">
+                            Project Links
+                        </h3>
+                        <div className="flex flex-wrap gap-3">
+                            {props.projectData.projectLinks.map(
+                                (val, index) => (
+                                    <a
+                                        key={index}
+                                        className="text-white group inline-flex items-center gap-3 rounded-lg border border-[#3bf880]/40 bg-[#3bf880]/10 px-6 py-3 text-sm font-medium transition-all duration-300 hover:scale-105 hover:border-[#3bf880]/60"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        href={val.linkURL}
+                                    >
+                                        <div className="flex h-[18px] items-center justify-center text-[18px] text-[#3bf880]">
+                                            {val.linkIcon}
+                                        </div>
+                                        <span>{val.linkName}</span>
+                                    </a>
+                                ),
+                            )}
+                        </div>
+                    </div>
+                )}
         </>
     );
 }
 
 function CreatePageContent(props: { projectData?: ProjectData }) {
     return (
-        <>
+        <div className="mt-8 space-y-1">
             {props.projectData &&
                 props.projectData.textBlocks.map((val, index) => {
                     const contentLines = val.content.split("\n");
-                    const newContentLines = contentLines.map((line) => {
-                        if (line.startsWith("- ")) {
-                            return (
-                                <li key={line} className="ml-[16px]">
-                                    {line.slice(2)}
-                                </li>
-                            );
-                        } else if (line === "") {
-                            return <br key={line} />;
-                        } else {
-                            return <p key={line}>{line}</p>;
-                        }
-                    });
+                    const newContentLines = contentLines.map(
+                        (line, lineIndex) => {
+                            if (line.startsWith("- ")) {
+                                return (
+                                    <li
+                                        key={lineIndex}
+                                        className="ml-6 text-[#bbbbbb]"
+                                    >
+                                        {line.slice(2)}
+                                    </li>
+                                );
+                            } else if (line === "") {
+                                return <br key={lineIndex} />;
+                            } else {
+                                return (
+                                    <p
+                                        key={lineIndex}
+                                        className="text-[#bbbbbb]"
+                                    >
+                                        {line}
+                                    </p>
+                                );
+                            }
+                        },
+                    );
                     return (
-                        <div key={index} style={{ display: "contents" }}>
-                            <p className="text pb-1 font-semibold text-white">
+                        <div key={index} className="group space-y-3">
+                            <h3 className="text-white text-xl font-semibold">
                                 {val.header}
-                            </p>
-                            <p className="text-sm text-[#aaaaaa]">
+                            </h3>
+                            <div className="space-y-2 text-base leading-relaxed">
                                 {newContentLines}
-                            </p>
+                            </div>
                         </div>
                     );
                 })}
-        </>
+        </div>
     );
 }
 
-//                             <p className="whitespace-break-spaces pb-4 text-sm text-[#aaaaaa]">
-
 function ImageViewer(props: { projectData?: ProjectData }) {
     return (
-        <div className="align-self-center mx-auto max-w-[88%] overflow-hidden rounded p-3 pb-1">
+        <div className="bg-black/40 shadow-black/50 mx-auto max-w-[700px] overflow-hidden rounded-xl border border-[#6B8BFF]/30 shadow-2xl">
             <ScrollboxContainer
                 mainTitle=""
                 subTitle=""
@@ -235,20 +267,14 @@ function ImageViewer(props: { projectData?: ProjectData }) {
                     props.projectData.projectImages.map((val, index) => (
                         <div
                             key={index}
-                            className="flex h-[inherit] w-[inherit] flex-shrink-0 items-center justify-center"
-                            style={{
-                                borderRadius: "8px",
-                                overflow: "hidden",
-                                border: "1px solid #424246",
-                            }}
+                            className="flex h-[inherit] w-[inherit] flex-shrink-0 items-center justify-center overflow-hidden"
                         >
                             <img
-                                // className="my-4"
                                 src={`${process.env.PUBLIC_URL}/img/${val}`}
-                                alt=""
+                                alt={`${props.projectData?.projectName} screenshot ${index + 1}`}
+                                className="h-full w-full object-contain"
                                 style={{
-                                    overflow: "hidden",
-                                    scale: "1.004", // Add this to remove slight border edges around images
+                                    scale: "1.004",
                                 }}
                             />
                         </div>

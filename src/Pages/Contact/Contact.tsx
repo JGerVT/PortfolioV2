@@ -1,114 +1,106 @@
-import React, { useEffect } from "react";
-import ParentSection from "../../Components/ParentSection";
+import React from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
-import ContactBlob from "../../Resources/ContactBlob.svg";
 import { IoLocationSharp } from "react-icons/io5";
 import { ContactForm } from "./ContactForm";
+import ParentSection from "../../Components/ParentSection";
 
 export default function Contact() {
     return (
         <ParentSection
             sectionID="Contact"
-            backgroundColor="#121723"
-            paddingY="0px"
+            topic="Get In Touch"
+            secondaryTopic="Contact"
+            description="For any inquiries, work-related matters, or potential collaboration opportunities, feel free to reach out."
         >
-            <div className="flex flex-1 flex-col text-white mb-8 py-[50px] max-sm:py-[35px]">
-                <ContactHeader />
-                <div className="flex space-x-10 max-[1000px]:flex-col max-[1000px]:space-y-12 max-[1000px]:space-x-0">
+            <div className="mt-12 flex flex-col gap-12 lg:flex-row">
+                <div className="flex-1">
                     <ContactForm />
+                </div>
+                <div className="w-full lg:w-80">
                     <ContactMeInfo />
                 </div>
             </div>
         </ParentSection>
     );
-
-    function ContactHeader() {
-        return (
-            <div className="flex flex-col mb-4">
-                <p className="text-lg text-[#5594F2]">Contact</p>
-                <p className="text-2xl text-white font-semibold pb-2">
-                    Get In Touch
-                </p>
-                <p className="pt-1 pb-6 text-gray-300">
-                    For any inquiries, work-related matters, or potential
-                    collaboration opportunities, feel free to utilize
-                    the provided contact information.I am looking forward to
-                    the connecting with you.
-                </p>
-            </div>
-        );
-    }
 }
 
 const ContactInfoData = [
     {
-        icon: <IoLocationSharp size={"20px"} />,
+        icon: <IoLocationSharp size={18} />,
+        label: "Location",
         text: "USA, Vermont",
         link: "",
     },
     {
-        icon: <MdEmail size={"20px"} />,
-        text: "Email",
+        icon: <MdEmail size={18} />,
+        label: "Email",
+        text: "JGermainContact@gmail.com",
         link: "mailto:JGermainContact@gmail.com",
     },
     {
-        icon: <FaGithub size={"20px"} />,
-        text: "GitHub",
+        icon: <FaGithub size={18} />,
+        label: "GitHub",
+        text: "JGerVT",
         link: "https://github.com/JGerVT",
     },
     {
-        icon: <FaLinkedin size={"20px"} />,
-        text: "LinkedIn",
+        icon: <FaLinkedin size={18} />,
+        label: "LinkedIn",
+        text: "Jesse Germain",
         link: "https://www.linkedin.com/in/jesse-germain-a6351126b/",
     },
 ];
 
 function ContactMeInfo() {
     return (
-        <div className="relative h-[400px] overflow-hidden flex flex-col flex-1 min-[1000px]:max-w-[300px] min-w-[250px] bg-[#0e233c] rounded-lg px-6 py-4 space-y-4 min-h-[250px]">
-            <p className="text-[24px] font-semibold">Contact Me</p>
-            {ContactInfoData.map((data, i) => (
-                <ContactLink
-                    key={"ContactLink_" + i}
-                    icon={data.icon}
-                    text={data.text}
-                    link={data.link}
-                />
-            ))}
-
-            <img
-                src={ContactBlob}
-                alt=""
-                className="absolute z-[0] right-[-600px] bottom-[-500px] max-w-none overflow-hidden pointer-events-none select-none"
-            />
+        <div className="space-y-6">
+            <h3 className="text-lg font-semibold text-white">
+                Contact Information
+            </h3>
+            <div className="space-y-4">
+                {ContactInfoData.map((data, i) => (
+                    <ContactLink
+                        key={"ContactLink_" + i}
+                        icon={data.icon}
+                        label={data.label}
+                        text={data.text}
+                        link={data.link}
+                    />
+                ))}
+            </div>
         </div>
     );
-
-    function ContactLink(props: {
-        icon: React.JSX.Element;
-        text: string;
-        link: string;
-    }) {
-        console.log(props.link);
-        
-
-        return (
-            <div
-                className="flex space-x-4 items-center text-[14px] overflow-hidden z-10"
-                style={{ cursor: props.link !== "" ? "cursor-pointer" : "" }}
-            >
-                {props.icon}
-                {props.link && props.link !== "" ? (
-                    <a className="text-[#5594F2] underline" href={props.link} target="_blank" rel="noopener noreferrer">
-                        {props.text}
-                    </a>
-                ) : (
-                    <p className="text-[#5594F2]">{props.text}</p>
-                )}
-            </div>
-        );
-    }
 }
 
+function ContactLink(props: {
+    icon: React.JSX.Element;
+    label: string;
+    text: string;
+    link: string;
+}) {
+    const content = (
+        <>
+            <div className="flex items-center gap-3 text-primary">
+                {props.icon}
+                <span className="text-sm font-medium">{props.label}</span>
+            </div>
+            <p className="mt-1 text-sm text-secondaryText">{props.text}</p>
+        </>
+    );
 
+    if (props.link && props.link !== "") {
+        return (
+            <a
+                className="block transition-transform duration-300 hover:translate-x-1"
+                href={props.link}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                {content}
+            </a>
+        );
+    }
+
+    return <div>{content}</div>;
+}

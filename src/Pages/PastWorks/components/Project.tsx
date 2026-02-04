@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import { useProjectContext } from "../../../App";
+import { useProjectContext } from "../../../ProjectProvider";
 
 const ProjectStyled = styled.div`
     outline: 2px solid transparent;

@@ -1,109 +1,218 @@
 import React, { useEffect, useState } from "react";
 import { HomeBackground } from "./HomeBackground";
-import ProgrammerSVG from "../../Resources/ProgrammerSVG.svg";
 import { SmoothScrollToElement } from "../../Utility/utility";
+import { MdEmail } from "react-icons/md";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import ParentSection from "../../Components/ParentSection";
-
-function BlinkingSelection() {
-    const [opacity, setOpacity] = useState(true);
-
-    useEffect(() => {
-        let timeoutId: NodeJS.Timeout;
-
-        function blinkCursor() {
-            timeoutId = setTimeout(() => {
-                setOpacity((prevVal) => !prevVal);
-                blinkCursor();
-            }, 500);
-        }
-
-        blinkCursor();
-
-        return () => {
-            clearTimeout(timeoutId);
-        };
-    }, []);
-
-    return (
-        <div
-            className="w-[2px] h-[inherit] ml-[4px] rounded"
-            style={{ backdropFilter: "invert(100%)", opacity: opacity ? 1 : 0 }}
-        ></div>
-    );
-}
 
 export default function Home() {
     return (
         <div
             id="Home"
-            className="w-full relative max-w-[1920px] h-[100vh] min-h-[600px] max-h-[980px] bg-[#121723] overflow-hidden"
+            className="relative h-[100vh] max-h-[1080px] min-h-[600px] w-full max-w-[1920px] overflow-hidden bg-[#121723]"
         >
-            <HomeBackground />
             <div className="flex h-full items-center">
                 <ParentSection sectionID="HomeSection" key={"Home"}>
-                    <div className="flex justify-between min-h-[383px]">
-                        <div
-                            id="leftHomeContent"
-                            className="flex flex-col text-left space-y-3 max-w-[520px] z-10 text-white"
-                        >
-                            <p className="text-2xl text-[#3B61F8]">
-                                Welcome to my Portfolio,
-                            </p>
-                            <h1 className="text-4xl font-bold pb-4">
-                                I'm a Full Stack Developer
-                                <span className="text-[#3B61F8]">
-                                    &nbsp;&
-                                    <br />
-                                    <div className="flex">
-                                        Software Engineer
-                                        {/* {IconSelector()} */}
-                                    </div>
-                                </span>
-                            </h1>
-                            <p className="text-[#c4c4c4]">
-                                I'm a full-stack developer passionate about building modern, 
-                                responsive applications that solve real-world problems. 
-                                With extensive experience in React, TypeScript, and 
-                                full-stack development, I create everything from 
-                                cloud-integrated web apps to cross-platform desktop applications.
-                            </p>
-
-                            <div
-                                id="homeButtons"
-                                className="flex space-x-8 pt-8 max-[450px]:flex-col max-[450px]:space-x-0 max-[450px]:space-y-4 "
-                            >
-                                <button
-                                    className="min-w-[150px] h-[45px]  h-50px text-center flex justify-center items-center rounded-full bg-[#3B61F8] cursor-pointer"
-                                    onClick={() => {
-                                        SmoothScrollToElement("Contact");
-                                    }}
-                                >
-                                    Contact Me
-                                </button>
-                                <button
-                                    className="min-w-[150px]  h-[45px] h-50px text-center flex justify-center items-center rounded-full border border-[#3B61F8]  cursor-pointer"
-                                    onClick={() => {
-                                        SmoothScrollToElement("Projects");
-                                    }}
-                                >
-                                    View Projects
-                                </button>
-                            </div>
-                        </div>
-
-                        <div
-                            id="rightHomeContent"
-                            className="flex flex-shrink-0 max-xl:hidden z-10"
-                        >
-                            <img
-                                src={ProgrammerSVG}
-                                className="min-w-[500px] pointer-events-none select-none"
-                                alt="Programmer Icon"
-                            />
-                        </div>
-                    </div>
+                    <MainContent />
                 </ParentSection>
             </div>
+            <ScrollPrompt />
+            <HomeBackground />
+        </div>
+    );
+}
+
+function MainContent() {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        // Trigger animations after component mounts
+        const timer = setTimeout(() => {
+            setIsVisible(true);
+        }, 100);
+        return () => clearTimeout(timer);
+    }, []);
+
+    return (
+        <div className="text-white flex h-full w-full flex-1 flex-col items-center justify-center gap-4 px-4 md:gap-6">
+            {/* Available for work badge - animates first */}
+            <AvailableWork isVisible={isVisible} transitionDelay="0ms" />
+
+            {/* Main heading - animates second */}
+            <MainHeading isVisible={isVisible} transitionDelay="150ms" />
+
+            {/* Description - animates third */}
+            <Description isVisible={isVisible} transitionDelay="300ms" />
+
+            {/* Social icons - animates fourth */}
+            <SocialIcons isVisible={isVisible} transitionDelay="450ms" />
+
+            {/* Buttons - animates last */}
+            <Buttons isVisible={isVisible} transitionDelay="600ms" />
+        </div>
+    );
+}
+
+function AvailableWork(props: { isVisible: boolean; transitionDelay: string }) {
+    return (
+        <div
+            className={`transition-all duration-700 ease-out ${
+                props.isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: props.transitionDelay }}
+        >
+            <div className="relative inline-block">
+                {/* Soft outer glow */}
+                <div
+                    className="absolute inset-0 -m-2 animate-pulse rounded-full bg-primary/10 blur-md"
+                    style={{ animationDuration: "2s" }}
+                />
+
+                {/* Main badge */}
+                <div className="relative flex items-center justify-center gap-2 rounded-full border border-primary bg-primary/25 px-3 py-1 text-sm md:text-base">
+                    <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+                    Available for work
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function MainHeading(props: { isVisible: boolean; transitionDelay: string }) {
+    return (
+        <div
+            className={`text-center text-6xl transition-all duration-700 ease-out md:text-6xl ${
+                props.isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: props.transitionDelay }}
+        >
+            Hi, I'm <span className="text-primary">Jesse Germain</span>
+        </div>
+    );
+}
+
+function Description(props: { isVisible: boolean; transitionDelay: string }) {
+    return (
+        <div
+            className={`w-full max-w-[700px] px-2 text-center text-sm transition-all duration-700 ease-out md:text-base ${
+                props.isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: props.transitionDelay }}
+        >
+            I'm a <span className="text-primary">full-stack developer</span>{" "}
+            with a focus on building modern, professional applications that
+            solve real-world problems.
+        </div>
+    );
+}
+
+const ContactInfoData = [
+    {
+        icon: <FaGithub size={"20px"} />,
+        text: "GitHub",
+        link: "https://github.com/JGerVT",
+    },
+    {
+        icon: <FaLinkedin size={"20px"} />,
+        text: "LinkedIn",
+        link: "https://www.linkedin.com/in/jesse-germain-a6351126b/",
+    },
+    {
+        icon: <MdEmail size={"20px"} />,
+        text: "Email",
+        link: "mailto:JGermainContact@gmail.com",
+    },
+];
+
+function SocialIcons(props: { isVisible: boolean; transitionDelay: string }) {
+    return (
+        <div
+            className={`flex items-center justify-center gap-6 text-lg transition-all duration-700 ease-out md:gap-8 ${
+                props.isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: props.transitionDelay }}
+        >
+            {ContactInfoData.map((data, index) => (
+                <a
+                    key={index}
+                    href={data.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 transition-all duration-300 ease-out hover:scale-110 hover:text-primary"
+                >
+                    {data.icon}
+                </a>
+            ))}
+        </div>
+    );
+}
+
+function Buttons(props: { isVisible: boolean; transitionDelay: string }) {
+    return (
+        <div
+            className={`flex w-full max-w-[400px] flex-col items-center justify-center gap-4 transition-all duration-700 ease-out sm:flex-row ${
+                props.isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: props.transitionDelay }}
+        >
+            <button
+                className="w-full rounded-full bg-primary px-6 py-3 text-sm transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg hover:shadow-primary/25 sm:w-auto md:text-base"
+                onClick={() => {
+                    SmoothScrollToElement("Contact");
+                }}
+            >
+                Get in Touch
+            </button>
+            <button
+                className="w-full rounded-full border border-primary px-6 py-3 text-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-primary/10 sm:w-auto md:text-base"
+                onClick={() => {
+                    SmoothScrollToElement("Projects");
+                }}
+            >
+                View Projects
+            </button>
+        </div>
+    );
+}
+
+function ScrollPrompt() {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        // Delay scroll prompt appearance
+        const timer = setTimeout(() => {
+            setIsVisible(true);
+        }, 1200);
+        return () => clearTimeout(timer);
+    }, []);
+
+    return (
+        <div
+            className={`absolute bottom-6 left-1/2 right-1/2 h-6 w-6 -translate-x-1/2 self-center transition-opacity duration-700 ${
+                isVisible ? "opacity-40" : "opacity-0"
+            }`}
+        >
+            <svg
+                className="absolute inset-0 animate-bounce"
+                style={{ animationDuration: "2s" }}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+            >
+                <path d="M6 9 L12 15 L18 9" />
+            </svg>
         </div>
     );
 }
