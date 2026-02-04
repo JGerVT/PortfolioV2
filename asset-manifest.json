@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/Portfolio/static/css/main.dc71afe3.css",
+    "main.js": "/Portfolio/static/js/main.01a4bb20.js",
+    "static/js/787.d4aba7ab.chunk.js": "/Portfolio/static/js/787.d4aba7ab.chunk.js",
+    "static/media/Poppins-Regular.ttf": "/Portfolio/static/media/Poppins-Regular.35d26b781dc5fda684cc.ttf",
+    "static/media/Poppins-SemiBold.ttf": "/Portfolio/static/media/Poppins-SemiBold.ac8d04b620e54be9b0f0.ttf",
+    "static/media/Poppins-Bold.ttf": "/Portfolio/static/media/Poppins-Bold.cdb29a5d7ccf57ff05a3.ttf",
+    "static/media/Logo.svg": "/Portfolio/static/media/Logo.c587e7da0ef4596c5267abf8e7ef680b.svg",
+    "index.html": "/Portfolio/index.html",
+    "main.dc71afe3.css.map": "/Portfolio/static/css/main.dc71afe3.css.map",
+    "main.01a4bb20.js.map": "/Portfolio/static/js/main.01a4bb20.js.map",
+    "787.d4aba7ab.chunk.js.map": "/Portfolio/static/js/787.d4aba7ab.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.dc71afe3.css",
+    "static/js/main.01a4bb20.js"
+  ]
+}
